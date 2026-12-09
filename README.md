@@ -51,6 +51,14 @@ The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 GitHub Actions also builds a debug APK on pushes to `main` and on manual workflow runs. The APK is available from the workflow run's artifacts.
 
+## Web preview
+
+GitHub Pages deploys the built web app from the `www/` directory on pushes to `main` and on manual workflow runs:
+
+https://19sh0190-ux.github.io/financial-helper-android/
+
+The first deployment may take a few minutes to finish.
+
 ## App data
 
 Saved reflections and report progress use local browser storage on the device. They are not sent to a server and may be removed when the app is uninstalled or its data is cleared. The app provides a **Clear my data** action.
