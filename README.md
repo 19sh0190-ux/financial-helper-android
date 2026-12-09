@@ -53,11 +53,11 @@ GitHub Actions also builds a debug APK on pushes to `main` and on manual workflo
 
 ## Web preview
 
-GitHub Pages deploys the built web app from the `www/` directory on pushes to `main` and on manual workflow runs:
+Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/financial-helper-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the built web app from `www/` on pushes to `main` and on manual workflow runs:
 
 https://19sh0190-ux.github.io/financial-helper-android/
 
-The first deployment may take a few minutes to finish.
+The first deployment may take a few minutes to finish. GitHub requires this one-time setting to be enabled by a repository administrator.
 
 ## App data
 
