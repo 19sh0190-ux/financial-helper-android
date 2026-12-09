@@ -1,0 +1,1889 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <meta name="description" content="Compare prices, decode offers, manage spending, and make every rupee count.">
+  <title>Smart Buyer: Best Deal Finder</title>
+  <link rel="stylesheet" href="./assets/tailwind.css">
+  <style>
+:root {
+  color-scheme: dark;
+  --canvas: #050806;
+  --forest: #07140d;
+  --forest-raised: #08150e;
+  --forest-deep: #06100a;
+  --line: rgba(16, 185, 129, .2);
+  --muted: #9aada2;
+  --mint: #10b981;
+  --emerald: #059669;
+  --amber: #fbbf24;
+  --gold: #d4af37;
+  --gold-light: #f4d675;
+  --gold-dark: #a67c00;
+  --crimson: #fb7185;
+  --display: "Plus Jakarta Sans", sans-serif;
+  --body: Inter, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; background: var(--canvas); scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #f4f8f5;
+  font-family: var(--body);
+  background: radial-gradient(circle at top, #0b2618 0%, #050806 65%);
+  background-attachment: fixed;
+}
+button, input, select, textarea { font: inherit; }
+button { color: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid rgba(52, 211, 153, .86);
+  outline-offset: 3px;
+}
+.page-shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.display-font { font-family: var(--display); }
+.tabular-nums, .metric, input[type="number"] { font-variant-numeric: tabular-nums; }
+.ambient-grid {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  background-image: linear-gradient(rgba(167, 243, 208, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(167, 243, 208, .055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .015));
+  box-shadow: inset 0 1px 0 rgba(236, 253, 245, .045), 0 16px 42px rgba(0, 0, 0, .13);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.soft-panel { border: 1px solid rgba(255, 255, 255, .07); background: rgba(255, 255, 255, .03); }
+.eyebrow { color: #d8b84a; font-size: .68rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.hero-title-accent { color: var(--gold-light); }
+.muted { color: var(--muted); }
+.brand-mark {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, .58);
+  border-radius: 17px;
+  color: var(--gold-light);
+  background: linear-gradient(145deg, rgba(212, 175, 55, .2), rgba(166, 124, 0, .055));
+  box-shadow: 0 0 34px rgba(212, 175, 55, .16), inset 0 1px rgba(255, 239, 175, .12);
+}
+.brand-mark::after { position: absolute; inset: -5px; border: 1px solid rgba(212, 175, 55, .16); border-radius: 21px; content: ""; }
+.hero-title { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.12; font-weight: 800; letter-spacing: -.035em; }
+.action-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: .78rem;
+  font-weight: 750;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+.action-button:hover { transform: translateY(-1px); }
+.action-primary { color: #040806; border-color: #10b981; background: #10b981; box-shadow: 0 7px 22px rgba(16, 185, 129, .15); }
+.action-primary:hover { border-color: #6ee7b7; background: #6ee7b7; box-shadow: 0 9px 28px rgba(16, 185, 129, .27); }
+.action-secondary { color: #d7e8dd; border-color: var(--line); background: rgba(8, 24, 15, .78); }
+.action-secondary:hover { color: white; border-color: rgba(110, 231, 183, .48); background: rgba(16, 53, 34, .82); }
+.savings-pill {
+  display: flex;
+  min-width: 210px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(212, 175, 55, .38);
+  border-radius: 15px;
+  padding: 11px 15px;
+  background: linear-gradient(115deg, rgba(212, 175, 55, .14), rgba(8, 21, 14, .94) 72%);
+  box-shadow: 0 0 34px rgba(212, 175, 55, .1), inset 0 1px rgba(255, 239, 175, .055);
+}
+.savings-orb { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 11px; color: #090804; background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 5px 18px rgba(212, 175, 55, .2); }
+.savings-value { color: #a7f3d0; font-size: 1.05rem; font-weight: 800; text-shadow: 0 0 22px rgba(16, 185, 129, .38); }
+.top-toast {
+  position: fixed;
+  z-index: 30;
+  top: 16px;
+  left: 50%;
+  width: min(550px, calc(100% - 28px));
+  transform: translate(-50%, -18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.top-toast.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.top-toast[hidden] { display: none; }
+.toast-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border: 1px solid rgba(110, 231, 183, .4); border-radius: 14px; padding: 13px 15px; color: #ecfdf5; background: rgba(7, 26, 16, .97); box-shadow: 0 18px 50px rgba(0,0,0,.4); backdrop-filter: blur(16px); }
+.toast-close { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 8px; color: #a7f3d0; background: transparent; cursor: pointer; }
+.toast-close:hover { background: rgba(255,255,255,.08); }
+.tab-rail {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 6px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.tab-rail::-webkit-scrollbar { display: none; }
+.tool-tab {
+  display: inline-flex;
+  min-height: 68px;
+  min-width: 138px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 1px solid rgba(110, 231, 183, .12);
+  border-radius: 16px;
+  padding: 10px 12px;
+  color: #9aada2;
+  background: linear-gradient(145deg, rgba(16, 185, 129, .055), rgba(255, 255, 255, .018));
+  box-shadow: inset 0 1px rgba(236, 253, 245, .04);
+  font-size: .75rem;
+  font-weight: 720;
+  line-height: 1.15;
+  scroll-snap-align: start;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+.tool-tab svg { width: 20px; height: 20px; flex: 0 0 auto; opacity: .82; }
+.tool-tab span:not(.tab-label) { white-space: normal; }
+.tool-tab:hover {
+  color: #ecfdf5;
+  border-color: rgba(52, 211, 153, .38);
+  background: linear-gradient(145deg, rgba(16, 185, 129, .13), rgba(255, 255, 255, .035));
+  transform: translateY(-2px);
+}
+.tool-tab[aria-selected="true"] {
+  color: #040806;
+  border-color: rgba(110, 231, 183, .72);
+  background: linear-gradient(135deg, #6ee7b7, #10b981);
+  box-shadow: 0 10px 28px rgba(16, 185, 129, .22), inset 0 1px rgba(255,255,255,.55);
+  transform: translateY(-2px);
+}
+.tool-tab[aria-selected="true"] svg { opacity: 1; }
+.tab-panel { animation: panel-in .32s ease both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.section-heading { font-family: var(--display); font-size: clamp(1.45rem, 2vw, 1.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.18; }
+.preset-chip {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(110, 231, 183, .19);
+  border-radius: 999px;
+  padding: 0 12px;
+  color: #c9d8ce;
+  background: rgba(7, 20, 13, .68);
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all .18s ease;
+  cursor: pointer;
+}
+.preset-chip:hover, .preset-chip[aria-pressed="true"] { color: #d1fae5; border-color: rgba(52, 211, 153, .62); background: rgba(16, 185, 129, .12); }
+.unit-select {
+  min-height: 43px;
+  border: 1px solid rgba(110, 231, 183, .19);
+  border-radius: 11px;
+  padding: 0 34px 0 12px;
+  color: #e9f4ed;
+  background: #040a07;
+  font-size: .78rem;
+}
+.field-label { display: block; margin-bottom: 7px; color: #bfcec4; font-size: .7rem; font-weight: 700; }
+.input-control {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(16, 185, 129, .18);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #f4f8f5;
+  background: #040a07;
+  font-size: .86rem;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.input-control:focus { border-color: #10b981; background: #040a07; box-shadow: 0 0 0 3px rgba(16, 185, 129, .2); }
+.input-control::placeholder { color: #72877b; }
+.input-control[type="number"] { font-weight: 650; }
+.unit-card { position: relative; overflow: hidden; border-radius: 17px; padding: 19px; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.unit-card.winner { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .22), 0 0 34px rgba(212, 175, 55, .18); }
+.unit-card.winner::before { position: absolute; top: 0; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold), transparent); content: ""; }
+.winner-badge { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(244, 214, 117, .95); border-radius: 999px; padding: 5px 9px; color: #090804; background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 0 18px rgba(212, 175, 55, .25); font-size: .63rem; font-weight: 850; letter-spacing: .04em; animation: badge-in .28s ease both; }
+@keyframes badge-in { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+.result-well { border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; padding: 13px; background: rgba(255, 255, 255, .03); }
+.result-label { color: #8fa498; font-size: .66rem; font-weight: 650; }
+.metric { margin-top: 5px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.025em; }
+.bar-row { display: grid; grid-template-columns: 35px minmax(0,1fr) 92px; align-items: center; gap: 10px; }
+.bar-track { height: 11px; overflow: hidden; border: 1px solid rgba(110, 231, 183, .1); border-radius: 999px; background: rgba(2, 8, 5, .76); }
+.bar-fill { height: 100%; min-width: 3px; border-radius: inherit; background: linear-gradient(90deg, #059669, #10b981); transition: width .3s ease; }
+.bar-fill.secondary { background: linear-gradient(90deg, #39715a, #8da99a); }
+.segmented { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(110, 231, 183, .2); border-radius: 12px; background: rgba(3, 10, 6, .58); }
+.segment-button { min-height: 38px; border: 0; border-radius: 9px; padding: 0 12px; color: #a5b4aa; background: transparent; font-size: .72rem; font-weight: 750; cursor: pointer; transition: all .18s ease; }
+.segment-button[aria-pressed="true"] { color: #040806; background: #10b981; box-shadow: 0 3px 12px rgba(16, 185, 129, .18); }
+.quick-use { min-height: 31px; border: 1px solid rgba(110, 231, 183, .17); border-radius: 9px; padding: 0 10px; color: #b6c8bc; background: rgba(3, 10, 6, .38); font-size: .68rem; font-weight: 750; cursor: pointer; transition: all .17s ease; }
+.quick-use:hover { border-color: rgba(52, 211, 153, .55); color: #d1fae5; }
+.trap-card { display: flex; min-height: 82px; align-items: flex-start; gap: 12px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 13px; padding: 13px; background: rgba(255, 255, 255, .03); cursor: pointer; transition: all .2s ease; }
+.trap-card:hover { border-color: rgba(110, 231, 183, .34); background: rgba(255, 255, 255, .05); }
+.trap-card.is-checked { border-color: rgba(251, 191, 36, .44); background: linear-gradient(110deg, rgba(251, 191, 36, .08), rgba(4, 13, 8, .54)); }
+.trap-card.is-checked.high-risk { border-color: rgba(251, 113, 133, .52); background: linear-gradient(110deg, rgba(251, 113, 133, .09), rgba(4, 13, 8, .54)); }
+.trap-check { width: 18px; height: 18px; flex: 0 0 auto; margin: 1px 0 0; accent-color: #059669; }
+.risk-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.risk-segment { height: 10px; border: 1px solid rgba(110, 231, 183, .12); border-radius: 999px; background: rgba(110, 231, 183, .08); transition: all .22s ease; }
+.risk-segment.active.low { border-color: #10b981; background: #10b981; box-shadow: 0 0 12px rgba(52, 211, 153, .25); }
+.risk-segment.active.medium { border-color: #fbbf24; background: #fbbf24; box-shadow: 0 0 12px rgba(251, 191, 36, .2); }
+.risk-segment.active.high { border-color: #fb7185; background: #fb7185; box-shadow: 0 0 12px rgba(251, 113, 133, .22); }
+.risk-badge { display: inline-flex; align-items: center; border: 1px solid rgba(52, 211, 153, .28); border-radius: 999px; padding: 6px 10px; color: #a7f3d0; background: rgba(16, 185, 129, .1); font-size: .64rem; font-weight: 850; letter-spacing: .055em; }
+.risk-badge.medium { color: #fde68a; border-color: rgba(251, 191, 36, .32); background: rgba(251, 191, 36, .09); }
+.risk-badge.high { color: #fecdd3; border-color: rgba(251, 113, 133, .38); background: rgba(251, 113, 133, .1); }
+.growth-track { height: 12px; overflow: hidden; border-radius: 999px; background: rgba(2, 8, 5, .75); }
+.growth-fill { height: 100%; min-width: 3px; border-radius: inherit; background: #688477; transition: width .3s ease; }
+.growth-fill.future { background: linear-gradient(90deg, #059669, #6ee7b7); }
+.cashback-bar { transition: width .3s ease; }
+.cooldown-card { border: 1px solid rgba(251, 191, 36, .34); border-radius: 13px; padding: 14px; background: linear-gradient(120deg, rgba(251, 191, 36, .11), rgba(251, 191, 36, .035)); }
+.footer-line { border-top: 1px solid rgba(110, 231, 183, .12); color: #72877b; }
+.icon-button { display: grid; width: 31px; height: 31px; place-items: center; border: 0; border-radius: 9px; color: #a7f3d0; background: transparent; cursor: pointer; }
+.icon-button:hover { background: rgba(255,255,255,.08); }
+.screen-reader-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.app-header {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 22px;
+  padding: 20px 22px 15px;
+  background: radial-gradient(ellipse at 86% 0%, rgba(16, 185, 129, .13), transparent 38%), linear-gradient(145deg, rgba(8, 21, 14, .82), rgba(5, 14, 9, .92));
+  box-shadow: inset 0 1px rgba(236, 253, 245, .055), 0 18px 50px rgba(0, 0, 0, .13);
+}
+.app-header::before { position: absolute; top: 0; right: 12%; left: 12%; height: 1px; background: linear-gradient(90deg, transparent, rgba(110, 231, 183, .42), transparent); content: ""; }
+.app-header-main { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr); align-items: center; gap: 30px; }
+.app-brand-group { display: flex; min-width: 0; align-items: center; gap: 16px; }
+.app-brand-copy { min-width: 0; }
+.hero-title { font-size: clamp(1.55rem, 2.4vw, 2.1rem); line-height: 1.12; font-weight: 800; letter-spacing: -.04em; }
+.hero-title-accent { display: inline; }
+.app-tagline { margin-top: 8px; max-width: 38rem; color: #9aada2; font-size: .82rem; line-height: 1.55; }
+.app-header-side { display: grid; min-width: 0; gap: 10px; }
+.savings-pill { width: 100%; min-width: 0; align-items: center; border-radius: 14px; padding: 10px 13px; }
+.savings-orb { width: 38px; height: 38px; border-radius: 12px; }
+.savings-copy { display: block; min-width: 0; }
+.savings-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.savings-label { display: block; color: rgba(167, 243, 208, .72); font-size: .59rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.savings-badge { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(251, 191, 36, .34); border-radius: 999px; padding: 3px 7px; color: #fcd34d; background: rgba(251, 191, 36, .08); font-size: .52rem; font-weight: 850; letter-spacing: .08em; }
+.savings-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, .6); }
+.savings-value { display: block; margin-top: 3px; font-size: 1.2rem; line-height: 1.15; }
+.savings-meta { display: block; margin-top: 3px; color: rgba(167, 243, 208, .65); font-size: .65rem; font-weight: 600; line-height: 1.4; }
+.app-header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.app-header-actions .action-button { min-height: 39px; padding-inline: 12px; }
+.app-header-meta { display: flex; align-items: center; gap: 9px; margin-top: 15px; border-top: 1px solid rgba(110, 231, 183, .1); padding-top: 12px; color: #82968a; font-size: .66rem; font-weight: 650; }
+.app-meta-dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px rgba(52, 211, 153, .48); }
+.app-meta-divider { width: 1px; height: 12px; margin-inline: 3px; background: rgba(110, 231, 183, .2); }
+.tool-nav-title { margin: 0 0 8px 3px; font-size: .6rem; letter-spacing: .16em; }
+.tool-tab { white-space: nowrap; }
+.tool-nav {
+  position: relative;
+  border: 1px solid rgba(110, 231, 183, .1);
+  border-radius: 22px;
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(8, 21, 14, .82), rgba(5, 12, 8, .58));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .16), inset 0 1px rgba(236, 253, 245, .035);
+  backdrop-filter: blur(12px);
+}
+.tool-nav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 8px;
+}
+.tool-nav-head .tool-nav-title { margin: 0; }
+.tool-nav-count {
+  color: #789184;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tool-nav-controls { display: flex; gap: 6px; }
+.tool-nav-arrow {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(110, 231, 183, .16);
+  border-radius: 10px;
+  color: #a7f3d0;
+  background: rgba(4, 10, 7, .7);
+  cursor: pointer;
+  transition: .18s ease;
+}
+.tool-nav-arrow:hover { border-color: rgba(52, 211, 153, .48); background: rgba(16, 185, 129, .12); }
+.loading-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 20px;
+  background: #050806;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.loading-screen::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, rgba(16, 185, 129, .18), transparent 43%), linear-gradient(rgba(167, 243, 208, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(167, 243, 208, .025) 1px, transparent 1px);
+  background-size: auto, 42px 42px, 42px 42px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
+  content: "";
+}
+.loading-screen.is-loaded { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-card {
+  position: relative;
+  display: grid;
+  width: min(420px, 100%);
+  justify-items: center;
+  gap: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(110, 231, 183, .2);
+  border-radius: 25px;
+  padding: 38px 30px 28px;
+  background: linear-gradient(150deg, rgba(8, 21, 14, .9), rgba(5, 14, 9, .96));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .48), 0 0 70px rgba(16, 185, 129, .08), inset 0 1px rgba(236, 253, 245, .08);
+  text-align: center;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.loading-card::before { position: absolute; top: 0; right: 18%; left: 18%; height: 1px; background: linear-gradient(90deg, transparent, rgba(110, 231, 183, .8), transparent); content: ""; }
+.loading-mark { width: 66px; height: 66px; border-radius: 20px; animation: loading-breathe 2.8s ease-in-out infinite; }
+.loading-title { max-width: 290px; font-family: var(--display); font-size: clamp(1.35rem, 5vw, 1.65rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+.loading-subtitle { margin-top: 8px; color: #9aada2; font-size: .79rem; line-height: 1.5; }
+.loading-indicator { display: flex; width: 100%; align-items: center; gap: 12px; margin-top: 8px; }
+.loading-spinner { width: 17px; height: 17px; flex: 0 0 auto; border: 2px solid rgba(110, 231, 183, .18); border-top-color: #6ee7b7; border-radius: 50%; animation: loading-spin .8s linear infinite; }
+.loading-progress { height: 4px; flex: 1; overflow: hidden; border-radius: 999px; background: rgba(110, 231, 183, .11); }
+.loading-progress span { display: block; width: 38%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #059669, #a7f3d0); box-shadow: 0 0 14px rgba(52, 211, 153, .52); animation: loading-sweep 1.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+.loading-caption { color: #789184; font-size: .58rem; font-weight: 800; letter-spacing: .15em; }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@keyframes loading-sweep { from { transform: translateX(-110%); } to { transform: translateX(285%); } }
+@keyframes loading-breathe { 0%, 100% { box-shadow: 0 0 30px rgba(16, 185, 129, .12), inset 0 1px rgba(255,255,255,.1); } 50% { box-shadow: 0 0 42px rgba(16, 185, 129, .26), inset 0 1px rgba(255,255,255,.1); } }
+
+@media (max-width: 760px) {
+  .page-shell { width: min(100% - 28px, 1120px); }
+  .app-header { padding: 18px 18px 14px; }
+  .app-header-main { grid-template-columns: 1fr; gap: 17px; }
+  .app-header-side { gap: 10px; }
+  .app-header-actions { justify-content: flex-start; }
+  .tool-tab { min-height: 48px; gap: 6px; padding-inline: 7px; font-size: .68rem; }
+  .tool-tab .tab-label { display: inline; }
+  .savings-pill { min-width: 100%; flex: 1 0 100%; align-items: flex-start; }
+  .savings-pill > span:last-child { min-width: 0; flex: 1; }
+  .savings-pill .savings-value, .savings-pill #smartSavingsMeta { display: block; margin-left: 0; }
+  .savings-pill #smartSavingsMeta { margin-top: 2px; }
+}
+@media (min-width: 640px) {
+  .tool-tab { min-width: 150px; }
+}
+@media (min-width: 1000px) {
+  .tool-tab { min-width: 154px; gap: 9px; padding-inline: 12px; font-size: .72rem; }
+}
+@media (max-width: 520px) {
+  .page-shell { width: calc(100% - 24px); }
+  .brand-mark { width: 47px; height: 47px; border-radius: 14px; }
+  .app-header { padding: 16px 14px 13px; }
+  .app-brand-group { align-items: flex-start; gap: 12px; }
+  .hero-title { font-size: clamp(1.45rem, 6vw, 1.75rem); }
+  .hero-title-accent { display: block; }
+  .hero-title-separator { display: none; }
+  .app-tagline { font-size: .74rem; }
+  .app-header-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .app-header-actions .action-button { justify-content: center; gap: 5px; padding-inline: 5px; font-size: .62rem; white-space: nowrap; }
+  .app-header-meta { flex-wrap: wrap; gap: 7px; font-size: .61rem; }
+  .action-button { min-height: 40px; padding-inline: 11px; font-size: .7rem; }
+  .unit-card { padding: 14px; }
+  .bar-row { grid-template-columns: 28px minmax(0,1fr) 79px; gap: 7px; }
+  .segment-button { padding-inline: 9px; font-size: .67rem; }
+  .tool-tab { min-width: 128px; min-height: 62px; flex-direction: row; gap: 8px; padding: 8px 10px; font-size: .68rem; }
+  .tool-tab svg { width: 18px; height: 18px; }
+  .tab-label { line-height: 1.1; text-align: center; }
+}
+.cart-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(110, 231, 183, .13); border-radius: 11px; padding: 10px 12px; background: rgba(3, 10, 6, .42); }
+.cart-remove { border: 1px solid rgba(251, 113, 133, .2); border-radius: 8px; padding: 6px 9px; color: #fda4af; background: rgba(251, 113, 133, .06); font-size: .65rem; font-weight: 750; cursor: pointer; }
+.cart-remove:hover { border-color: rgba(251, 113, 133, .5); background: rgba(251, 113, 133, .13); }
+.chat-log { display: flex; min-height: 260px; max-height: 430px; flex-direction: column; gap: 10px; overflow-y: auto; border: 1px solid rgba(110, 231, 183, .12); border-radius: 13px; padding: 12px; background: rgba(3, 10, 6, .35); }
+.chat-bubble { max-width: 92%; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid rgba(110, 231, 183, .14); border-radius: 13px; padding: 11px 13px; color: #d3e2d8; background: rgba(7, 20, 13, .78); font-size: .76rem; line-height: 1.65; }
+.chat-bubble.user { align-self: flex-end; border-color: rgba(52, 211, 153, .32); color: #040806; background: rgba(16, 185, 129, .13); }
+.chat-bubble.assistant { align-self: flex-start; }
+.file-input { display: block; width: 100%; color: #aebfb4; font-size: .72rem; }
+.file-input::file-selector-button { margin-right: 10px; border: 1px solid rgba(110, 231, 183, .2); border-radius: 8px; padding: 8px 10px; color: #d8eee0; background: rgba(16, 185, 129, .09); font: inherit; font-weight: 700; cursor: pointer; }
+.action-button:disabled { transform: none; opacity: .58; cursor: wait; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* Full-gold visual system */
+:root {
+  --mint: #d4af37;
+  --emerald: #a67c00;
+  --line: rgba(212, 175, 55, .24);
+  --muted: #b5aa82;
+}
+body {
+  background: radial-gradient(circle at top, #2a2108 0%, #090806 65%);
+}
+.ambient-grid {
+  background-image: linear-gradient(rgba(244, 214, 117, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(244, 214, 117, .055) 1px, transparent 1px);
+}
+.eyebrow, .muted, .app-tagline, .app-header-meta, .footer-line,
+.field-label, .result-label, .loading-subtitle, .loading-caption {
+  color: #d8c98d;
+}
+.brand-mark,
+.savings-orb,
+.tool-tab[aria-selected="true"],
+.segment-button[aria-pressed="true"],
+.action-primary,
+.winner-badge,
+.savings-badge,
+.risk-badge,
+.trap-card.is-checked {
+  background: linear-gradient(135deg, #f4d675, #d4af37) !important;
+  color: #171204 !important;
+  border-color: #f4d675 !important;
+  box-shadow: 0 7px 22px rgba(212, 175, 55, .22), inset 0 1px rgba(255, 248, 210, .48) !important;
+}
+.brand-mark, .app-header, .glass-panel, .savings-pill, .toast-inner,
+.unit-card.winner, .cooldown-card, .chat-log, .chat-bubble,
+.ai-output, .result-well, .input-control, .unit-select, .soft-panel {
+  border-color: rgba(212, 175, 55, .38) !important;
+}
+.brand-mark::after, .app-header::before, .unit-card.winner::before,
+.loading-card::before, .savings-badge-dot, .app-meta-dot {
+  background: linear-gradient(90deg, transparent, #f4d675, #d4af37, transparent) !important;
+  border-color: rgba(244, 214, 117, .35) !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, .38) !important;
+}
+.action-secondary:hover, .preset-chip:hover, .preset-chip[aria-pressed="true"],
+.quick-use:hover, .trap-card:hover, .input-control:focus, .icon-button:hover,
+.toast-close:hover, .file-input::file-selector-button {
+  color: #f4d675 !important;
+  border-color: rgba(244, 214, 117, .62) !important;
+  background: rgba(212, 175, 55, .12) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, .16) !important;
+}
+.bar-fill, .growth-fill.future, .loading-progress span,
+.risk-segment.active.low, .cashback-bar {
+  background: linear-gradient(90deg, #a67c00, #f4d675) !important;
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, .24) !important;
+}
+.bar-track, .growth-track, .segmented, .risk-segment,
+.loading-progress, .trap-check {
+  border-color: rgba(212, 175, 55, .22) !important;
+  accent-color: #d4af37;
+}
+
+[class*="text-emerald"], [class*="text-green"], [class*="text-mint"] {
+  color: #f4d675 !important;
+}
+[class*="border-emerald"], [class*="border-green"], [class*="border-mint"] {
+  border-color: rgba(212, 175, 55, .38) !important;
+}
+[class*="bg-emerald"], [class*="bg-green"], [class*="bg-mint"] {
+  background-color: rgba(212, 175, 55, .12) !important;
+}
+.savings-value,
+.tool-nav-count,
+.eyebrow,
+.muted,
+.app-tagline,
+.app-header-meta,
+.footer-line {
+  color: #f4d675 !important;
+  text-shadow: 0 0 18px rgba(212, 175, 55, .16) !important;
+}
+body {
+  background: radial-gradient(circle at top, #2a2108 0%, #090806 65%) !important;
+}
+.ambient-grid {
+  background-image: linear-gradient(rgba(244, 214, 117, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(244, 214, 117, .055) 1px, transparent 1px) !important;
+}
+[class*="from-emerald"], [class*="from-green"] {
+  --tw-gradient-from: #a67c00 !important;
+  --tw-gradient-to: rgba(166, 124, 0, 0) !important;
+}
+[class*="to-emerald"], [class*="to-green"] {
+  --tw-gradient-to: #f4d675 !important;
+}
+.app-header {
+  background: radial-gradient(ellipse at 86% 0%, rgba(212, 175, 55, .16), transparent 38%), linear-gradient(145deg, rgba(24, 19, 8, .92), rgba(8, 8, 6, .96)) !important;
+  border-color: rgba(212, 175, 55, .28) !important;
+}
+.app-header::before { background: linear-gradient(90deg, transparent, rgba(244, 214, 117, .72), transparent) !important; }
+.savings-value, .savings-label, .savings-meta, .hero-title-accent,
+.winner-badge, .metric, .savings-pill strong {
+  color: #f4d675 !important;
+  text-shadow: 0 0 22px rgba(212, 175, 55, .28) !important;
+}
+
+.brand-mark {
+  color: #171204 !important;
+  background: linear-gradient(145deg, #f8df86 0%, #d4af37 70%, #b58a1f 100%) !important;
+  border: 2px solid #f4d675 !important;
+  box-shadow: 0 0 30px rgba(212, 175, 55, .38), inset 0 1px rgba(255, 255, 255, .7) !important;
+}
+.brand-mark svg { filter: drop-shadow(0 1px 1px rgba(255, 255, 255, .35)); }
+.brand-mark svg,
+.brand-mark svg path,
+.brand-mark svg circle {
+  color: #171204 !important;
+  stroke: #171204 !important;
+  opacity: 1 !important;
+}
+.brand-mark svg path { stroke-width: 2.8 !important; }
+.brand-mark svg circle { fill: #171204 !important; stroke: none !important; }
+.brand-mark svg { width: 34px !important; height: 34px !important; }
+.brand-mark::after {
+  z-index: 0 !important;
+  background: transparent !important;
+  border: 1px solid rgba(244, 214, 117, .35) !important;
+  box-shadow: none !important;
+}
+.brand-symbol {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #171204 !important;
+  font-family: Arial, "Noto Sans Devanagari", sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px rgba(255, 255, 255, .45);
+}
+.winner-badge {
+  min-height: 28px;
+  color: #171204 !important;
+  background: linear-gradient(135deg, #f8df86, #c79b21) !important;
+  border: 2px solid #f4d675 !important;
+  box-shadow: 0 5px 18px rgba(212, 175, 55, .38), inset 0 1px rgba(255, 255, 255, .55) !important;
+  font-size: .68rem !important;
+  line-height: 1;
+  text-shadow: none !important;
+  z-index: 2;
+}
+  .suite-grid{display:grid;gap:12px}
+  @media(min-width:760px){.suite-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.suite-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .suite-well{border:1px solid rgba(110,231,183,.12);border-radius:14px;padding:14px;background:rgba(4,10,7,.48)}
+  .suite-value{font-family:var(--body);font-size:1.15rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+  .suite-verdict{border-radius:12px;padding:12px;border:1px solid rgba(110,231,183,.18);background:rgba(16,185,129,.08)}
+  .suite-verdict.amber{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.09);color:#fcd34d}
+  .suite-verdict.crimson{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.09);color:#fecaca}
+  .time-track{height:10px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.06)}
+  .time-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#a67c00,#f4d675);transition:width .25s ease}
+  .sparkline{width:100%;height:150px}
+/* Neutralize every remaining emerald highlight while preserving amber/red warnings. */
+.tool-nav,
+.tool-nav-head,
+.tool-nav-arrow,
+.tool-tab,
+.tab-rail,
+.toast-inner,
+.input-control,
+.suite-well,
+.suite-verdict,
+.time-track {
+  border-color: rgba(212, 175, 55, .24) !important;
+}
+.tool-tab {
+  color: #cfc4a1 !important;
+  background: linear-gradient(145deg, rgba(212, 175, 55, .055), rgba(255, 255, 255, .018)) !important;
+  box-shadow: inset 0 1px rgba(255, 248, 210, .04) !important;
+}
+.tool-tab:hover,
+.tool-nav-arrow:hover {
+  color: #f4d675 !important;
+  border-color: rgba(244, 214, 117, .58) !important;
+  background: rgba(212, 175, 55, .12) !important;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, .12) !important;
+}
+.tool-tab[aria-selected="true"] {
+  color: #171204 !important;
+  border-color: #f4d675 !important;
+  background: linear-gradient(135deg, #f4d675, #d4af37) !important;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, .24), inset 0 1px rgba(255, 248, 210, .55) !important;
+}
+.tool-tab[aria-selected="true"] svg,
+.tool-tab[aria-selected="true"] span {
+  color: #171204 !important;
+  opacity: 1;
+}
+.action-primary,
+.preset-chip[aria-pressed="true"],
+.segment-button[aria-pressed="true"],
+.winner-badge,
+.savings-orb,
+.brand-mark,
+.savings-badge,
+.risk-badge {
+  background: linear-gradient(135deg, #f4d675, #d4af37) !important;
+  color: #171204 !important;
+  border-color: #f4d675 !important;
+  box-shadow: 0 7px 22px rgba(212, 175, 55, .22), inset 0 1px rgba(255, 248, 210, .48) !important;
+}
+.input-control:focus,
+.unit-select:focus,
+select:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  border-color: #d4af37 !important;
+  outline-color: rgba(244, 214, 117, .7) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, .16) !important;
+}
+.bar-fill,
+.growth-fill,
+.growth-fill.future,
+.time-fill,
+.loading-progress span,
+.cashback-bar,
+.risk-segment.active.low {
+  background: linear-gradient(90deg, #a67c00, #f4d675) !important;
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, .24) !important;
+}
+.app-meta-dot,
+.savings-badge-dot,
+.loading-spinner {
+  background: #d4af37 !important;
+  border-top-color: #f4d675 !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, .42) !important;
+}
+[class*="text-emerald"], [class*="text-green"], [class*="text-mint"] {
+  color: #f4d675 !important;
+}
+[class*="border-emerald"], [class*="border-green"], [class*="border-mint"] {
+  border-color: rgba(212, 175, 55, .38) !important;
+}
+[class*="bg-emerald"], [class*="bg-green"], [class*="bg-mint"] {
+  background-color: rgba(212, 175, 55, .12) !important;
+}
+.learning-panel { border-color: rgba(212, 175, 55, .32); }
+.learning-goals { padding-left: 1.15rem; list-style: disc; }
+.learning-goals li::marker { color: var(--gold-light); }
+.reflection-box { border-color: rgba(212, 175, 55, .27); }
+.reflection-input { min-height: 6rem; resize: vertical; white-space: pre-wrap; }
+.report-entry { border-color: rgba(212, 175, 55, .22); }
+.report-results > div { border: 1px solid rgba(212, 175, 55, .15); border-radius: 10px; padding: 10px 12px; }
+.report-results dt { color: #a89d7d; font-size: .68rem; font-weight: 700; }
+.report-results dd { margin-top: 3px; color: #f4d675; font-size: .9rem; font-weight: 800; overflow-wrap: anywhere; }
+.report-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.reference-link { color: #f4d675; text-decoration: underline; text-underline-offset: 3px; }
+.glossary-list dt { color: #f4d675; font-weight: 800; }
+.glossary-list dd { margin-left: 0; color: #cbd5cf; }
+textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55; }
+@media print {
+  @page { margin: 16mm; }
+  html, body { min-width: 0; background: #fff !important; color: #111 !important; }
+  body * { visibility: hidden !important; }
+  #report, #report * { visibility: visible !important; color: #111 !important; }
+  #report { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; border: 0; padding: 0; background: #fff !important; box-shadow: none; }
+  #report .action-button { display: none !important; }
+  #report .report-entry, #report .report-results > div { border-color: #bbb !important; background: #fff !important; break-inside: avoid; }
+  #report .report-results dt, #report .report-results dd, #report .eyebrow { color: #111 !important; }
+  #reportEmpty { border-color: #bbb !important; background: #fff !important; }
+}
+  </style>
+  <script>
+(() => {
+  "use strict";
+
+  // Shared helpers keep display formatting and input guards consistent across all tools.
+  const byId = (id) => document.getElementById(id);
+  const readNumber = (id) => {
+    const value = Number(byId(id).value);
+    return Number.isFinite(value) ? Math.max(0, value) : 0;
+  };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const formatMoney = (value, digits = 2) => `₹${Number.isFinite(value) ? value.toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits }) : "—"}`;
+  const setText = (id, value) => { byId(id).textContent = value; };
+  let toastTimer;
+  let deferredInstallPrompt = null;
+  const defaultCartItems = [
+    { id: 1, name: "School supplies", price: 650, type: "need" },
+    { id: 2, name: "Vegetables", price: 200, type: "need" },
+    { id: 3, name: "Treat snack", price: 200, type: "want" }
+  ];
+  let cartItems = defaultCartItems.map((item) => ({ ...item }));
+  let nextCartItemId = 4;
+  const progressStorageKey = "smartBuyerLearningProgress";
+  const toolDefinitions = [
+    { key: "unit", title: "True unit price", question: "Which option is the better value per unit, and what details helped you decide?", results: [["unitWinner", "Comparison"], ["unitSaving", "Difference"], ["unitA", "Option A unit price"], ["unitB", "Option B unit price"]] },
+    { key: "offers", title: "Offer decoder", question: "Does the offer save money only if you buy more than you need? Explain using the totals.", results: [["bogoDiscount", "Bundle discount"], ["bogoUnit", "Price per item"], ["bogoBill", "Bundle bill"], ["actualCashback", "Cashback"], ["cashbackDiscount", "Actual cashback rate"], ["netPayable", "Amount payable"]] },
+    { key: "traps", title: "Marketing trick scanner", question: "Which tactic would make you pause and check the offer more carefully?", results: [["trapCount", "Tactics selected"], ["riskBadge", "Risk level"], ["riskMessage", "What to consider"]] },
+    { key: "value", title: "Need vs. want value check", question: "Would this purchase feel worthwhile at the cost per use shown? Why or why not?", results: [["costPerUse", "Cost per use"], ["opportunityCost", "Five-year illustration"]] },
+    { key: "shrink", title: "Shrinkflation detector", question: "How might a smaller package hide a price increase from a shopper?", results: [["shrinkAlert", "Comparison"], ["oldUnitPrice", "Old unit price"], ["newUnitPrice", "New unit price"], ["weightLost", "Quantity change"], ["hiddenHike", "Unit-price change"]] },
+    { key: "emi", title: "No-cost EMI & BNPL decoder", question: "Is 'no-cost' EMI really free? What would you check before agreeing?", results: [["emiTrueTotal", "True total cost"], ["emiExtra", "Extra cost vs cash"], ["emiAnnualRate", "Estimated annual cost rate"]] },
+    { key: "subscriptions", title: "Subscription & auto-renewal drain", question: "Which renewal date or reminder would help you avoid paying for a service you no longer use?", results: [["subscriptionLabel", "Subscription"], ["drainOneYear", "One-year cost"], ["drainFiveYears", "Five-year cost"], ["subscriptionWealth", "Illustrative invested value"]] },
+    { key: "cart", title: "Smart cart & impulse budget guard", question: "If your cart is over budget, which item could you remove first, and why?", results: [["cartStatus", "Budget status"], ["cartTotal", "Cart total"], ["budgetRemaining", "Budget remaining"], ["needsShare", "Needs share"], ["wantsShare", "Wants share"]] },
+    { key: "life", title: "Work-time cost converter", question: "Would you trade the work time shown for this item? What makes it worth it or not?", results: [["lifeProduct", "Item"], ["lifeHourly", "Hourly value"], ["lifeNeeded", "Work time"], ["lifeDays", "Workdays"]] },
+    { key: "cpu", title: "Value estimator", question: "How often will you realistically use the item, and how does that change its cost per use?", results: [["cpuPerUse", "Cost per use"], ["cpuFuture", "Five-year illustration"], ["cpuVerdict", "Value check"]] },
+    { key: "bundle", title: "Bundle vs. single", question: "Would you buy the extra items without the deal? Compare the bundle outflow with what you need.", results: [["bundleSingleUnit", "Single unit"], ["bundleUnit", "Bundle unit"], ["bundleNeedCash", "Cost for needed items"], ["bundleCash", "Bundle outflow"], ["bundleVerdict", "Result"]] },
+    { key: "split", title: "Fair bank-offer split", question: "Does sharing the offer make the deal fair for both shoppers? Use the amounts to explain.", results: [["splitStatus", "Offer status"], ["splitYourShare", "Your discount share"], ["splitFriendShare", "Friend's discount share"], ["splitYouPay", "Your payment"], ["splitFriendPay", "Friend's payment"]] },
+    { key: "repair", title: "Repair vs. replace advisor", question: "What else would you check—such as safety, warranty or likely future repairs—before choosing?", results: [["repairRatio", "Repair cost vs replacement"], ["repairRemaining", "Estimated life remaining"], ["repairVerdict", "Result"]] }
+  ];
+  let savedProgress = { version: 1, tools: {} };
+
+  function showToast(message) {
+    window.clearTimeout(toastTimer);
+    setText("toastMessage", message);
+    const toast = byId("toast");
+    toast.hidden = false;
+    requestAnimationFrame(() => toast.classList.add("visible"));
+    toastTimer = window.setTimeout(hideToast, 5200);
+  }
+
+  function hideToast() {
+    const toast = byId("toast");
+    toast.classList.remove("visible");
+    window.setTimeout(() => { if (!toast.classList.contains("visible")) toast.hidden = true; }, 220);
+  }
+
+  function getProducts() {
+    const unit = byId("measurementUnit").value;
+    const products = ["A", "B"].map((suffix) => {
+      const sticker = readNumber(`price${suffix}`);
+      const discount = clamp(readNumber(`discount${suffix}`), 0, 100);
+      const fee = readNumber(`fee${suffix}`);
+      const quantity = readNumber(`quantity${suffix}`);
+      const net = sticker * (1 - discount / 100) + fee;
+      const perUnit = quantity > 0 ? net / quantity : null;
+      return { suffix, net, perUnit, quantity, unit, brand: byId(`brand${suffix}`).value.trim() || `Option ${suffix}` };
+    });
+    return products;
+  }
+
+  // Tool 1: the net cost includes discount and fees; the comparison never mixes measurement units.
+  function calculateUnitPrices() {
+    const unit = byId("measurementUnit").value;
+    const unitLabel = unit === "pieces" ? "piece" : unit;
+    document.querySelectorAll(".unit-abbr").forEach((node) => { node.textContent = unitLabel; });
+    const [a, b] = getProducts();
+    [a, b].forEach((product) => {
+      setText(`net${product.suffix}`, formatMoney(product.net));
+      setText(`unit${product.suffix}`, product.perUnit === null ? "Enter quantity" : `${formatMoney(product.perUnit, 4)} / ${unitLabel}`);
+    });
+
+    const valid = a.perUnit !== null && b.perUnit !== null;
+    const tie = valid && Math.abs(a.perUnit - b.perUnit) < 1e-9;
+    const winner = valid && !tie ? (a.perUnit < b.perUnit ? a : b) : null;
+    [a, b].forEach((product) => {
+      const isWinner = Boolean(winner && winner.suffix === product.suffix);
+      byId(`optionCard${product.suffix}`).classList.toggle("winner", isWinner);
+      byId(`badge${product.suffix}`).hidden = !isWinner;
+    });
+
+    const maxUnit = valid ? Math.max(a.perUnit, b.perUnit, Number.EPSILON) : 1;
+    byId("priceBarA").style.width = `${valid ? Math.max(3, (a.perUnit / maxUnit) * 100) : 0}%`;
+    byId("priceBarB").style.width = `${valid ? Math.max(3, (b.perUnit / maxUnit) * 100) : 0}%`;
+    byId("priceBarA").classList.toggle("secondary", Boolean(winner && winner.suffix !== "A"));
+    byId("priceBarB").classList.toggle("secondary", Boolean(winner && winner.suffix !== "B"));
+
+    if (!valid) {
+      setText("unitWinner", "Add a quantity above zero to compare these options.");
+      setText("unitSaving", "Both products need a valid net quantity.");
+      setText("smartSavingsValue", "—");
+      setText("smartSavingsMeta", "Enter both quantities to discover savings");
+      byId("savingsPill").classList.remove("savings-active");
+      return;
+    }
+    if (tie) {
+      setText("unitWinner", "A perfect tie. Both options cost the same per unit.");
+      setText("unitSaving", `Each costs ${formatMoney(a.perUnit, 4)} per ${unitLabel}.`);
+      setText("smartSavingsValue", "₹0.00");
+      setText("smartSavingsMeta", "Same price per unit");
+      byId("savingsPill").classList.remove("savings-active");
+      return;
+    }
+
+    const higher = winner === a ? b : a;
+    const difference = higher.perUnit - winner.perUnit;
+    const savedPercent = higher.perUnit > 0 ? (difference / higher.perUnit) * 100 : 0;
+    const scale = unit === "g" ? 1000 : unit === "ml" ? 1000 : 100;
+    const scaleLabel = unit === "g" ? "kg" : unit === "ml" ? "L" : "100 pcs";
+    const scaledSaving = difference * scale;
+    setText("unitWinner", `${winner.brand} wins at ${formatMoney(winner.perUnit, 4)} per ${unitLabel}.`);
+    setText("unitSaving", `${savedPercent.toFixed(1)}% lower per unit · ${formatMoney(scaledSaving)} saved per ${scaleLabel}`);
+    setText("smartSavingsValue", `${savedPercent.toFixed(1)}%`);
+    setText("smartSavingsMeta", `${formatMoney(scaledSaving)} saved per ${scaleLabel}`);
+    byId("savingsPill").classList.add("savings-active");
+  }
+
+  // Tool 2: calculate what a free-item or capped-cashback promotion actually costs.
+  function calculateOffers() {
+    const buy = readNumber("buyX");
+    const free = readNumber("getY");
+    const price = readNumber("itemPrice");
+    const totalItems = buy + free;
+    const bill = buy * price;
+    setText("bogoDiscount", totalItems > 0 ? `${((free / totalItems) * 100).toFixed(1)}%` : "—");
+    setText("bogoUnit", totalItems > 0 ? formatMoney(bill / totalItems) : "—");
+    setText("bogoBill", formatMoney(bill));
+    setText("bogoCount", String(totalItems));
+
+    const cartBill = readNumber("cartBill");
+    const advertisedPct = clamp(readNumber("cashbackPct"), 0, 100);
+    const cap = readNumber("cashbackCap");
+    const actual = Math.min(cartBill * (advertisedPct / 100), cap);
+    const actualPct = cartBill > 0 ? (actual / cartBill) * 100 : null;
+    setText("advertisedPct", `${advertisedPct.toFixed(1)}%`);
+    setText("actualCashback", formatMoney(actual));
+    setText("cashbackDiscount", actualPct === null ? "—" : `${actualPct.toFixed(1)}%`);
+    setText("netPayable", formatMoney(Math.max(0, cartBill - actual)));
+    setText("cashbackComparison", actualPct === null ? "Add a cart bill to compare" : `${actualPct.toFixed(1)}% actual rate`);
+    byId("cashbackVisual").style.width = advertisedPct > 0 && actualPct !== null ? `${clamp((actualPct / advertisedPct) * 100, 0, 100)}%` : "0%";
+  }
+
+  // Tool 3: checked tactics update both the tactile cards and six-step risk meter.
+  function calculateTrapScore() {
+    const checks = [...document.querySelectorAll("[data-trap]")];
+    const count = checks.filter((check) => check.checked).length;
+    const level = count === 0 ? "low" : count <= 2 ? "medium" : "high";
+    setText("trapCount", `${count} / 6`);
+    document.querySelectorAll("[data-risk-segment]").forEach((segment, index) => {
+      segment.classList.remove("active", "low", "medium", "high");
+      if (index < count) segment.classList.add("active", level);
+    });
+    checks.forEach((check) => {
+      const card = check.closest(".trap-card");
+      card.classList.toggle("is-checked", check.checked);
+      card.classList.toggle("high-risk", check.checked && level === "high");
+    });
+    const badge = byId("riskBadge");
+    badge.className = `risk-badge ${level === "low" ? "" : level}`;
+    if (count === 0) {
+      setText("riskBadge", "SAFE & TRANSPARENT");
+      setText("riskMessage", "No tactics selected. Keep comparing the actual price and product details.");
+    } else if (count <= 2) {
+      setText("riskBadge", "MODERATE NUDGE · DOUBLE CHECK");
+      setText("riskMessage", "A few warning signs are present. Read the terms and compare another seller.");
+    } else {
+      setText("riskBadge", "HIGH ALERT · 24-HOUR PAUSE");
+      setText("riskMessage", "Several pressure tactics are present. Step away and wait 24 hours before deciding.");
+    }
+    byId("riskProgress").setAttribute("aria-valuenow", String(count));
+  }
+
+  // Tool 4: a per-use estimate and compound-growth comparison make opportunity cost tangible.
+  function calculateValue() {
+    const cost = readNumber("totalCost");
+    const uses = readNumber("estimatedUses");
+    const perUse = uses > 0 ? cost / uses : null;
+    const future = cost * (1.08 ** 5);
+    setText("costPerUse", perUse === null ? "Enter uses" : formatMoney(perUse));
+    setText("opportunityCost", formatMoney(future));
+    setText("spendToday", formatMoney(cost));
+    setText("investedValue", formatMoney(future));
+    const barMax = Math.max(future, cost, 1);
+    byId("spendBar").style.width = `${Math.max(3, (cost / barMax) * 100)}%`;
+    byId("investedBar").style.width = `${Math.max(3, (future / barMax) * 100)}%`;
+    const isWant = byId("purchaseCategory").value === "want";
+    const cooldown = isWant && perUse !== null && perUse > 100;
+    byId("cooldownAlert").hidden = !cooldown;
+    byId("valueNote").hidden = cooldown;
+    if (uses === 0) {
+      byId("valueNote").hidden = false;
+      setText("valueNote", "Enter at least one realistic use to calculate cost per use.");
+    } else if (!cooldown) {
+      setText("valueNote", isWant ? "Does your estimate of how often you will use it feel realistic?" : "For an essential purchase, check that this fits your available budget.");
+    }
+  }
+
+  // Compare packs on a common unit basis and report a positive change as hidden inflation.
+  function calculateShrinkflation() {
+    const unit = byId("shrinkUnit").value;
+    const unitLabel = unit === "pieces" ? "piece" : unit;
+    const oldQuantity = readNumber("oldQuantity");
+    const newQuantity = readNumber("newQuantity");
+    const oldPrice = readNumber("oldPrice");
+    const newPrice = readNumber("newPrice");
+    const oldUnit = oldQuantity > 0 ? oldPrice / oldQuantity : null;
+    const newUnit = newQuantity > 0 ? newPrice / newQuantity : null;
+    setText("oldUnitPrice", oldUnit === null ? "Enter quantity" : `${formatMoney(oldUnit, 4)} / ${unitLabel}`);
+    setText("newUnitPrice", newUnit === null ? "Enter quantity" : `${formatMoney(newUnit, 4)} / ${unitLabel}`);
+    setText("weightLost", oldQuantity > 0 ? `${(((oldQuantity - newQuantity) / oldQuantity) * 100).toFixed(1)}%` : "—");
+    setText("hiddenHike", oldUnit !== null && oldUnit > 0 && newUnit !== null ? `${(((newUnit - oldUnit) / oldUnit) * 100).toFixed(1)}%` : "—");
+    const alert = byId("shrinkAlert");
+    const shrink = oldQuantity > newQuantity && newPrice >= oldPrice && oldUnit !== null && newUnit !== null && newUnit > oldUnit;
+    alert.textContent = shrink ? "Stealth inflation alert · less product for the same-or-higher price" : newUnit !== null && oldUnit !== null && newUnit > oldUnit ? "Unit price increased" : "No unit-price increase detected";
+    alert.className = `mt-2 text-sm font-extrabold ${shrink || (newUnit !== null && oldUnit !== null && newUnit > oldUnit) ? "text-amber-200" : "text-emerald-200"}`;
+  }
+
+  // A transparent annualized estimate converts the added total cost over the EMI term to a yearly rate.
+  function calculateEmi() {
+    const price = readNumber("emiPrice");
+    const months = readNumber("emiMonths");
+    const extras = readNumber("processingFee") + readNumber("hiddenCharges") + readNumber("foregoneDiscount");
+    const total = price + extras;
+    const annualRate = price > 0 && months > 0 ? ((Math.pow(total / price, 12 / months) - 1) * 100) : null;
+    setText("emiTrueTotal", formatMoney(total));
+    setText("emiExtra", formatMoney(extras));
+    setText("emiAnnualRate", annualRate === null || !Number.isFinite(annualRate) ? "Add product price" : `${annualRate.toFixed(1)}%`);
+  }
+
+  // Convert any billing cycle to a repeated contribution schedule for the long-term illustration.
+  function calculateSubscription() {
+    const name = byId("serviceName").value.trim() || "This subscription";
+    const fee = readNumber("subscriptionFee");
+    const yearlyBilling = byId("billingCycle").value === "yearly";
+    const annualCost = fee * (yearlyBilling ? 1 : 12);
+    const fiveYearCost = annualCost * 5;
+    const periods = yearlyBilling ? 10 : 120;
+    const periodicRate = yearlyBilling ? 0.08 : Math.pow(1.08, 1 / 12) - 1;
+    const futureValue = periodicRate > 0 ? fee * ((Math.pow(1 + periodicRate, periods) - 1) / periodicRate) : fee * periods;
+    setText("subscriptionLabel", `${name} · ${formatMoney(fee)} / ${yearlyBilling ? "year" : "month"}`);
+    setText("drainOneYear", formatMoney(annualCost));
+    setText("drainFiveYears", formatMoney(fiveYearCost));
+    setText("subscriptionWealth", formatMoney(futureValue));
+  }
+
+  function renderCartItems() {
+    const list = byId("cartItems");
+    list.replaceChildren();
+    cartItems.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "cart-item";
+      const details = document.createElement("div");
+      details.className = "min-w-0";
+      const title = document.createElement("p");
+      title.className = "truncate text-xs font-bold text-zinc-100";
+      title.textContent = item.name;
+      const category = document.createElement("span");
+      category.className = `mt-1 inline-block text-[.62rem] font-bold uppercase tracking-wide ${item.type === "need" ? "text-emerald-200" : "text-amber-200"}`;
+      category.textContent = item.type;
+      details.append(title, category);
+      const right = document.createElement("div");
+      right.className = "flex shrink-0 items-center gap-2";
+      const price = document.createElement("strong");
+      price.className = "tabular-nums text-xs text-zinc-200";
+      price.textContent = formatMoney(item.price);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "cart-remove";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${item.name}`);
+      remove.dataset.removeCartItem = String(item.id);
+      right.append(price, remove);
+      row.append(details, right);
+      list.append(row);
+    });
+    byId("cartEmpty").hidden = cartItems.length > 0;
+  }
+
+  function calculateCart() {
+    const budget = readNumber("targetBudget");
+    const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+    const needs = cartItems.filter((item) => item.type === "need").reduce((sum, item) => sum + item.price, 0);
+    const wants = cartItems.filter((item) => item.type === "want").reduce((sum, item) => sum + item.price, 0);
+    const spentPct = budget > 0 ? (total / budget) * 100 : (total > 0 ? 100 : 0);
+    const needPct = total > 0 ? (needs / total) * 100 : 0;
+    const wantPct = total > 0 ? (wants / total) * 100 : 0;
+    const overBudget = total > budget;
+    const tooManyWants = wantPct > 30;
+    setText("cartTotal", formatMoney(total));
+    setText("budgetRemaining", formatMoney(budget - total));
+    setText("budgetPercent", `${spentPct.toFixed(1)}%`);
+    setText("needsShare", `${needPct.toFixed(1)}%`);
+    setText("wantsShare", `${wantPct.toFixed(1)}%`);
+    byId("budgetBar").style.width = `${clamp(spentPct, 0, 100)}%`;
+    byId("budgetBar").classList.toggle("secondary", overBudget);
+    const status = byId("cartStatus");
+    status.className = `risk-badge${overBudget ? " high" : tooManyWants ? " medium" : ""}`;
+    setText("cartStatus", overBudget ? "OVER BUDGET" : tooManyWants ? "WANTS OVER 30%" : "ON TRACK");
+    const warning = byId("cartWarning");
+    warning.hidden = !overBudget && !tooManyWants;
+    if (overBudget && tooManyWants) setText("cartWarningText", "Over budget and wants exceed 30% of your cart. Pause and remove an item or revisit your target.");
+    else if (overBudget) setText("cartWarningText", `Your cart is ${formatMoney(total - budget)} over budget. Review the list before checkout.`);
+    else if (tooManyWants) setText("cartWarningText", "Wants are over 30% of your cart. Check which extras matter most before checkout.");
+  }
+
+  function addCartItem(event) {
+    event.preventDefault();
+    const name = byId("cartItemName").value.trim();
+    const price = Number(byId("cartItemPrice").value);
+    if (!name || !Number.isFinite(price) || price <= 0) {
+      showToast("Enter an item name and a price greater than ₹0.");
+      return;
+    }
+    cartItems.push({ id: nextCartItemId++, name, price, type: byId("cartItemType").value });
+    byId("cartForm").reset();
+    renderCartItems();
+    recalculateAll();
+  }
+
+  function updateSavingsPill() {
+    const [a, b] = getProducts();
+    let total = 0;
+    if (a.perUnit !== null && b.perUnit !== null) total += Math.abs(a.perUnit - b.perUnit) * Math.min(a.quantity, b.quantity);
+    const buy = readNumber("buyX");
+    const free = readNumber("getY");
+    const itemPrice = readNumber("itemPrice");
+    if (buy + free > 0) total += itemPrice * free;
+    const bill = readNumber("cartBill");
+    if (bill > 0) total += Math.min(bill * clamp(readNumber("cashbackPct"), 0, 100) / 100, readNumber("cashbackCap"));
+    const oldQty = readNumber("oldQuantity");
+    const newQty = readNumber("newQuantity");
+    const oldPrice = readNumber("oldPrice");
+    const newPrice = readNumber("newPrice");
+    if (oldQty > 0 && newQty > 0) total += Math.max(0, (newPrice / newQty - oldPrice / oldQty) * newQty);
+    total += readNumber("splitDiscount");
+    if (byId("repairVerdict")?.textContent.startsWith("REPAIR IT")) total += readNumber("repairNew") - readNumber("repairCost");
+    setText("smartSavingsValue", formatMoney(total));
+    setText("smartSavingsMeta", "Potential savings across your comparisons");
+    byId("savingsPill").classList.toggle("savings-active", total > 0);
+  }
+
+  function calculateSuiteTools() {
+    try {
+      const lifePrice = readNumber("lifePrice");
+      const lifeIncome = readNumber("lifeIncome");
+      const lifeHours = readNumber("lifeHours");
+      const hourly = lifeHours > 0 ? lifeIncome / lifeHours : 0;
+      const lifeNeeded = hourly > 0 ? lifePrice / hourly : 0;
+      const hours = Math.floor(lifeNeeded);
+      const minutes = Math.round((lifeNeeded - hours) * 60);
+      setText("lifeHourly", formatMoney(hourly));
+      setText("lifeNeeded", `${hours}h ${minutes}m`);
+      setText("lifeDays", `${(lifeNeeded / 8).toFixed(1)} workdays`);
+      setText("lifeProduct", byId("lifeName").value.trim() || "This item");
+      setText("lifePrompt", `Is this item worth ${hours}h ${minutes}m of your life?`);
+      byId("lifeBar").style.width = `${clamp(lifeNeeded / 40 * 100, 0, 100)}%`;
+
+      const cpuCost = readNumber("cpuCost");
+      const cpuUses = readNumber("cpuUses");
+      const perUse = cpuUses > 0 ? cpuCost / cpuUses : 0;
+      const cpuFuture = cpuCost * (1.08 ** 5);
+      const cpuWant = byId("cpuWant").getAttribute("aria-pressed") === "true";
+      let cpuVerdict = perUse < 25 ? "Ultra Value" : perUse <= 100 ? "Fair Value" : cpuWant ? "24-Hour Cool-Down" : "Fair / Review";
+      setText("cpuPerUse", formatMoney(perUse));
+      setText("cpuFuture", formatMoney(cpuFuture));
+      setText("cpuVerdict", cpuVerdict);
+
+      const singlePrice = readNumber("bundleSingle");
+      const singleDiscount = clamp(readNumber("bundleDiscount"), 0, 100);
+      const paid = readNumber("bundlePaid");
+      const free = readNumber("bundleFree");
+      const need = readNumber("bundleNeed");
+      const isCombo = byId("bundleComboType").getAttribute("aria-pressed") === "true";
+      const discountedSingle = singlePrice * (1 - singleDiscount / 100);
+      const bundleUnit = isCombo ? readNumber("bundleCombo") / Math.max(1, paid + free) : paid > 0 ? singlePrice * paid / (paid + free) : 0;
+      const bundleCash = isCombo ? readNumber("bundleCombo") : paid * singlePrice;
+      setText("bundleSingleUnit", formatMoney(discountedSingle));
+      setText("bundleUnit", formatMoney(bundleUnit));
+      setText("bundleNeedCash", formatMoney(discountedSingle * Math.max(0, need)));
+      setText("bundleCash", formatMoney(bundleCash));
+      const bundleVerdict = bundleCash <= discountedSingle * need ? "True Saver" : "Overbuying Myth — you spend more for items you may not need";
+      setText("bundleVerdict", bundleVerdict);
+      byId("bundleVerdict").className = "suite-verdict mt-5" + (bundleVerdict.startsWith("True") ? "" : " amber");
+
+      const you = readNumber("splitYou");
+      const friend = readNumber("splitFriend");
+      const threshold = readNumber("splitThreshold");
+      const discount = readNumber("splitDiscount");
+      const combined = you + friend;
+      const unlocked = combined >= threshold;
+      let gap = Math.max(0, threshold - combined);
+      const equal = byId("splitEqual").getAttribute("aria-pressed") === "true";
+      const yourShare = unlocked ? (equal ? discount / 2 : combined > 0 ? discount * you / combined : 0) : 0;
+      const friendShare = unlocked ? discount - yourShare : 0;
+      setText("splitStatus", unlocked ? `Offer Unlocked! · Combined cart ${formatMoney(combined)}` : `Add ${formatMoney(gap)} more to unlock`);
+      byId("splitStatus").className = "suite-verdict" + (unlocked ? "" : " amber");
+      byId("splitBar").style.width = `${clamp(combined / Math.max(threshold, 1) * 100, 0, 100)}%`;
+      setText("splitYourShare", formatMoney(yourShare));
+      setText("splitFriendShare", formatMoney(friendShare));
+      setText("splitYouPay", formatMoney(Math.max(0, you - yourShare)));
+      setText("splitFriendPay", formatMoney(Math.max(0, friend - friendShare)));
+
+      const repairCost = readNumber("repairCost");
+      const repairNew = readNumber("repairNew");
+      const repairAge = readNumber("repairAge");
+      const repairLife = readNumber("repairLife");
+      const ratio = repairNew > 0 ? repairCost / repairNew * 100 : 0;
+      const remaining = repairLife > 0 ? clamp((repairLife - repairAge) / repairLife * 100, 0, 100) : 0;
+      const repair = repairCost < repairNew * 0.5 && remaining > 25;
+      setText("repairRatio", `${ratio.toFixed(1)}%`);
+      setText("repairRemaining", `${remaining.toFixed(1)}%`);
+      setText("repairVerdict", repair ? "REPAIR IT — saves money and reduces e-waste." : "REPLACE IT — the repair cost or remaining life makes it a poor bet.");
+      byId("repairVerdict").className = "suite-verdict mt-5" + (repair ? "" : " amber");
+
+    } catch (error) {
+      console.error("New Smart Buyer tool error:", error);
+      showToast("A new tool could not be calculated. Check the entered values.");
+    }
+  }
+
+  function createReflectionBoxes() {
+    const template = byId("reflectionTemplate");
+    toolDefinitions.forEach((tool) => {
+      const panel = byId(`panel-${tool.key}`);
+      const reflection = template.content.firstElementChild.cloneNode(true);
+      const question = reflection.querySelector("[data-reflection-question]");
+      const label = reflection.querySelector("[data-reflection-label]");
+      const textarea = reflection.querySelector("[data-reflection]");
+      const headingId = `reflection-heading-${tool.key}`;
+      const reflectionId = `reflection-${tool.key}`;
+      reflection.setAttribute("aria-labelledby", headingId);
+      reflection.querySelector(".eyebrow").id = headingId;
+      question.textContent = tool.question;
+      label.htmlFor = reflectionId;
+      textarea.id = reflectionId;
+      textarea.dataset.reflection = tool.key;
+      textarea.setAttribute("aria-label", `Reflection for ${tool.title}`);
+      panel.append(reflection);
+    });
+  }
+
+  function readSavedProgress() {
+    try {
+      const stored = window.localStorage.getItem(progressStorageKey);
+      if (!stored) return { version: 1, tools: {} };
+      const parsed = JSON.parse(stored);
+      if (!parsed || parsed.version !== 1 || !parsed.tools || typeof parsed.tools !== "object") return { version: 1, tools: {} };
+      const tools = {};
+      toolDefinitions.forEach((tool) => {
+        const entry = parsed.tools[tool.key];
+        if (!entry || typeof entry !== "object" || entry.used !== true) return;
+        const snapshot = Array.isArray(entry.snapshot)
+          ? entry.snapshot.filter((item) => item && typeof item.label === "string" && typeof item.value === "string")
+          : [];
+        tools[tool.key] = {
+          used: true,
+          reflection: typeof entry.reflection === "string" ? entry.reflection : "",
+          snapshot
+        };
+      });
+      return { version: 1, tools };
+    } catch (error) {
+      console.warn("Saved progress could not be read; continuing without it.", error);
+      return { version: 1, tools: {} };
+    }
+  }
+
+  function writeSavedProgress() {
+    try {
+      window.localStorage.setItem(progressStorageKey, JSON.stringify(savedProgress));
+    } catch (error) {
+      console.warn("Saved progress could not be written; the app will continue without saving.", error);
+    }
+  }
+
+  function snapshotForTool(tool) {
+    return tool.results.map(([id, label]) => ({
+      label,
+      value: byId(id)?.textContent.trim() || "—"
+    }));
+  }
+
+  function renderReport() {
+    const container = byId("reportEntries");
+    const emptyMessage = byId("reportEmpty");
+    while (container.firstChild) container.removeChild(container.firstChild);
+    const usedTools = toolDefinitions.filter((tool) => savedProgress.tools[tool.key]?.used);
+    emptyMessage.hidden = usedTools.length > 0;
+    usedTools.forEach((tool) => {
+      const entry = savedProgress.tools[tool.key];
+      const article = document.createElement("article");
+      article.className = "report-entry rounded-2xl border border-emerald-100/10 bg-black/20 p-4 sm:p-5";
+      const heading = document.createElement("h3");
+      heading.className = "display-font text-lg font-bold text-emerald-100";
+      heading.textContent = tool.title;
+      article.append(heading);
+
+      const results = document.createElement("dl");
+      results.className = "report-results mt-3 grid gap-2 sm:grid-cols-2";
+      entry.snapshot.forEach((item) => {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        const value = document.createElement("dd");
+        term.textContent = item.label;
+        value.textContent = item.value;
+        row.append(term, value);
+        results.append(row);
+      });
+      article.append(results);
+
+      const reflectionHeading = document.createElement("h4");
+      reflectionHeading.className = "mt-4 text-xs font-extrabold uppercase tracking-wide text-amber-200";
+      reflectionHeading.textContent = "Reflection";
+      const question = document.createElement("p");
+      question.className = "mt-2 text-sm font-semibold text-zinc-200";
+      question.textContent = tool.question;
+      const answer = document.createElement("p");
+      answer.className = "report-answer mt-2 text-sm leading-6 text-zinc-300";
+      answer.textContent = entry.reflection || "No reflection written yet.";
+      article.append(reflectionHeading, question, answer);
+      container.append(article);
+    });
+  }
+
+  function recordToolUse(key) {
+    const tool = toolDefinitions.find((item) => item.key === key);
+    if (!tool) return;
+    const previous = savedProgress.tools[key];
+    savedProgress.tools[key] = {
+      used: true,
+      reflection: byId(`reflection-${key}`)?.value ?? previous?.reflection ?? "",
+      snapshot: snapshotForTool(tool)
+    };
+    writeSavedProgress();
+    renderReport();
+  }
+
+  function recordProgressInteraction(event) {
+    const target = event.target instanceof Element ? event.target : event.target.parentElement;
+    if (!target) return;
+    const panel = target.closest(".tab-panel");
+    if (panel) {
+      recordToolUse(panel.dataset.panel);
+      return;
+    }
+    const tab = target.closest("[data-tab]");
+    if (tab) recordToolUse(tab.dataset.tab);
+  }
+
+  function refreshUsedSnapshots() {
+    const usedTools = toolDefinitions.filter((tool) => savedProgress.tools[tool.key]?.used);
+    if (usedTools.length === 0) return;
+    usedTools.forEach((tool) => {
+      savedProgress.tools[tool.key].snapshot = snapshotForTool(tool);
+    });
+    writeSavedProgress();
+    renderReport();
+  }
+
+  function clearSavedProgress() {
+    savedProgress = { version: 1, tools: {} };
+    document.querySelectorAll("[data-reflection]").forEach((textarea) => { textarea.value = ""; });
+    try {
+      window.localStorage.removeItem(progressStorageKey);
+    } catch (error) {
+      console.warn("Saved progress could not be removed from storage.", error);
+    }
+    renderReport();
+    showToast("Your saved report and reflections have been cleared.");
+  }
+
+  function registerServiceWorker() {
+    if (isNativeApp()) return;
+    const localDevelopment = window.location.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    if (!("serviceWorker" in navigator) || (window.location.protocol !== "https:" && !localDevelopment)) return;
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.warn("Offline support could not be enabled.", error);
+    });
+  }
+
+  function isNativeApp() {
+    return Boolean(window.Capacitor &&
+      typeof window.Capacitor.isNativePlatform === "function" &&
+      window.Capacitor.isNativePlatform());
+  }
+
+  // Every tool is recalculated from one guarded event boundary so input mistakes stay recoverable.
+  function recalculateAll() {
+    try {
+      calculateUnitPrices();
+      calculateOffers();
+      calculateTrapScore();
+      calculateValue();
+      calculateShrinkflation();
+      calculateEmi();
+      calculateSubscription();
+      calculateCart();
+      calculateSuiteTools();
+      updateSavingsPill();
+    } catch (error) {
+      console.error("Smart Buyer calculation error:", error);
+      showToast("A calculation could not be updated. Check the entered values and try again.");
+    }
+  }
+
+  function activateTab(name, focus = false) {
+    document.querySelectorAll("[data-tab]").forEach((tab) => {
+      const active = tab.dataset.tab === name;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active) {
+        tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+        if (focus) tab.focus();
+      }
+    });
+    document.querySelectorAll("[data-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== name;
+    });
+  }
+
+  const presets = {
+    rice: { unit: "g", A: ["Grain House", 365, 5, 0, 5000], B: ["Value Basket", 299, 0, 0, 4000] },
+    snacks: { unit: "g", A: ["Crunch Club", 30, 0, 0, 60], B: ["Snack Stop", 28, 0, 0, 45] },
+    local: { unit: "pieces", A: ["CloudMart", 159, 10, 39, 1], B: ["Corner Store", 180, 0, 0, 1] }
+  };
+
+  function applyPreset(name) {
+    const preset = presets[name];
+    if (!preset) return;
+    byId("measurementUnit").value = preset.unit;
+    ["A", "B"].forEach((suffix) => {
+      const [brand, price, discount, fee, quantity] = preset[suffix];
+      byId(`brand${suffix}`).value = brand;
+      byId(`price${suffix}`).value = price;
+      byId(`discount${suffix}`).value = discount;
+      byId(`fee${suffix}`).value = fee;
+      byId(`quantity${suffix}`).value = quantity;
+    });
+    document.querySelectorAll("[data-preset]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.preset === name)));
+    recalculateAll();
+  }
+
+  function resetApp() {
+    document.querySelectorAll("input").forEach((input) => {
+      if (input.type === "checkbox" || input.type === "radio") input.checked = input.defaultChecked;
+      else input.value = input.defaultValue;
+    });
+    document.querySelectorAll("textarea:not([data-reflection])").forEach((textarea) => { textarea.value = textarea.defaultValue; });
+    document.querySelectorAll("select").forEach((select) => {
+      const selectedDefault = [...select.options].find((option) => option.defaultSelected);
+      select.value = selectedDefault ? selectedDefault.value : select.options[0].value;
+    });
+    document.querySelectorAll("[data-preset]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.preset === "rice")));
+    document.querySelectorAll("[data-category]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.category === "want")));
+    byId("cpuWant").setAttribute("aria-pressed", "true");
+    byId("cpuNeed").setAttribute("aria-pressed", "false");
+    byId("bundleOfferType").setAttribute("aria-pressed", "true");
+    byId("bundleComboType").setAttribute("aria-pressed", "false");
+    byId("splitProp").setAttribute("aria-pressed", "true");
+    byId("splitEqual").setAttribute("aria-pressed", "false");
+    byId("estimatedUses").value = "20";
+    cartItems = defaultCartItems.map((item) => ({ ...item }));
+    nextCartItemId = 4;
+    renderCartItems();
+    activateTab("unit");
+    recalculateAll();
+    refreshUsedSnapshots();
+    showToast("All tools are reset to their shopping examples.");
+  }
+
+  function shareSummary() {
+    const report = [
+      "Smart Buyer: Best Deal Finder",
+      `Unit Price: ${byId("unitWinner").textContent}`,
+      `Offer Decoder: ${byId("actualCashback").textContent} cashback at ${byId("cashbackDiscount").textContent} actual rate`,
+      `Marketing Trap Score: ${byId("trapCount").textContent} tactics`,
+      `Need / Want: ${byId("costPerUse").textContent} per use; 5-year value ${byId("opportunityCost").textContent}`,
+      `Shrinkflation: ${byId("hiddenHike").textContent} hidden unit-price change`,
+      `EMI: ${byId("emiTrueTotal").textContent} total; ${byId("emiAnnualRate").textContent} estimated annual cost rate`,
+      `Subscription: ${byId("drainOneYear").textContent} one-year drain; ${byId("subscriptionWealth").textContent} illustrative 10-year invested value`,
+      `Smart Cart: ${byId("cartTotal").textContent} of ${formatMoney(readNumber("targetBudget"))} budget; wants are ${byId("wantsShare").textContent}`,
+      `Hours of Life: ${byId("lifeNeeded").textContent} for ${byId("lifeProduct").textContent}`,
+      `Cost Per Use: ${byId("cpuPerUse").textContent}; ${byId("cpuVerdict").textContent}`,
+      `Combo Check: ${byId("bundleVerdict").textContent}`,
+      `Split Cart: ${byId("splitStatus").textContent}`,
+      `Repair Advisor: ${byId("repairVerdict").textContent}`,
+    ].join("\n");
+    copyText(report, "Summary copied. Paste it into your project notes or message.", "This browser blocked clipboard access. Try Share summary in a browser that allows copying.");
+  }
+
+  function copyText(text, successMessage, errorMessage) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (error) { console.error("Could not copy text:", error); }
+    textarea.remove();
+    showToast(copied ? successMessage : errorMessage);
+  }
+
+  function makeManifestUrl() {
+    const iconSvg = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='#090806'/><path d='M28 34h17l19 91a12 12 0 0 0 12 10h65a12 12 0 0 0 12-9l16-62H58' fill='none' stroke='#d4af37' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/><circle cx='83' cy='158' r='10' fill='#d4af37'/><circle cx='142' cy='158' r='10' fill='#d4af37'/></svg>";
+    const icon = `data:image/svg+xml,${encodeURIComponent(iconSvg)}`;
+    const appUrl = new URL(window.location.href);
+    appUrl.search = "";
+    appUrl.hash = "";
+    const manifest = { name: "Smart Buyer: Best Deal Finder", short_name: "Smart Buyer", description: "A Grade 8 financial literacy toolkit for smarter shopping decisions.", start_url: appUrl.href, scope: new URL(".", appUrl).href, display: "standalone", background_color: "#050806", theme_color: "#050806", icons: [{ src: icon, sizes: "any", type: "image/svg+xml", purpose: "any" }] };
+    return `data:application/manifest+json,${encodeURIComponent(JSON.stringify(manifest))}`;
+  }
+
+  // The downloaded app is self-contained too; no sibling CSS or script files are needed.
+  function downloadStandaloneFile() {
+    try {
+      const standalone = document.documentElement.cloneNode(true);
+      const standaloneManifest = standalone.querySelector('link[rel="manifest"]');
+      if (standaloneManifest) standaloneManifest.setAttribute("href", makeManifestUrl());
+      const blob = new Blob(["<!doctype html>\n", standalone.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "Smart-Buyer-Deal-Finder-App.html";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+      showToast("App file downloaded. Open it on your device, then choose Add to Home Screen or Install App in the browser menu.");
+    } catch (error) {
+      console.error("Standalone download failed:", error);
+      showToast("For the standalone download, open this app from its HTTPS website and try again. On a hosted app, use Add to Home Screen in your browser.");
+    }
+  }
+
+  function installOrDownload() {
+    if (!deferredInstallPrompt) {
+      downloadStandaloneFile();
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then((choice) => {
+      showToast(choice.outcome === "accepted" ? "Smart Buyer was added to your apps." : "Install dismissed. You can try again from this button.");
+    }).catch(() => downloadStandaloneFile()).finally(() => { deferredInstallPrompt = null; });
+  }
+
+  function bindEvents() {
+    document.addEventListener("input", recalculateAll);
+    document.addEventListener("change", recalculateAll);
+    document.addEventListener("input", recordProgressInteraction);
+    document.addEventListener("change", recordProgressInteraction);
+    document.addEventListener("click", recordProgressInteraction);
+    document.querySelectorAll("[data-tool-scroll]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const rail = byId("toolRail");
+        rail.scrollBy({
+          left: button.dataset.toolScroll === "right" ? 420 : -420,
+          behavior: "smooth"
+        });
+      });
+    });
+    document.querySelectorAll("[data-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const tabs = [...document.querySelectorAll("[data-tab]")];
+        const nextIndex = (tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        activateTab(tabs[nextIndex].dataset.tab, true);
+        recordToolUse(tabs[nextIndex].dataset.tab);
+      });
+    });
+    document.querySelectorAll("[data-preset]").forEach((button) => button.addEventListener("click", () => applyPreset(button.dataset.preset)));
+    document.querySelectorAll("[data-category]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.category;
+        byId("purchaseCategory").value = category;
+        document.querySelectorAll("[data-category]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        recalculateAll();
+      });
+    });
+    document.querySelectorAll("[data-life-hours]").forEach((button) => button.addEventListener("click", () => {
+      byId("lifeHours").value = button.dataset.lifeHours;
+      recalculateAll();
+    }));
+    document.querySelectorAll("[data-cpu-uses]").forEach((button) => button.addEventListener("click", () => {
+      byId("cpuUses").value = button.dataset.cpuUses;
+      recalculateAll();
+    }));
+    byId("cpuWant").addEventListener("click", () => {
+      byId("cpuWant").setAttribute("aria-pressed", "true");
+      byId("cpuNeed").setAttribute("aria-pressed", "false");
+      recalculateAll();
+    });
+    byId("cpuNeed").addEventListener("click", () => {
+      byId("cpuWant").setAttribute("aria-pressed", "false");
+      byId("cpuNeed").setAttribute("aria-pressed", "true");
+      recalculateAll();
+    });
+    byId("bundleOfferType").addEventListener("click", () => {
+      byId("bundleOfferType").setAttribute("aria-pressed", "true");
+      byId("bundleComboType").setAttribute("aria-pressed", "false");
+      recalculateAll();
+    });
+    byId("bundleComboType").addEventListener("click", () => {
+      byId("bundleOfferType").setAttribute("aria-pressed", "false");
+      byId("bundleComboType").setAttribute("aria-pressed", "true");
+      recalculateAll();
+    });
+    byId("splitProp").addEventListener("click", () => {
+      byId("splitProp").setAttribute("aria-pressed", "true");
+      byId("splitEqual").setAttribute("aria-pressed", "false");
+      recalculateAll();
+    });
+    byId("splitEqual").addEventListener("click", () => {
+      byId("splitProp").setAttribute("aria-pressed", "false");
+      byId("splitEqual").setAttribute("aria-pressed", "true");
+      recalculateAll();
+    });
+    byId("splitCopy").addEventListener("click", () => {
+      const text = `Split Cart Bill\nYour cart: ${formatMoney(readNumber("splitYou"))} - discount share ${byId("splitYourShare").textContent} = ${byId("splitYouPay").textContent}\nFriend cart: ${formatMoney(readNumber("splitFriend"))} - discount share ${byId("splitFriendShare").textContent} = ${byId("splitFriendPay").textContent}`;
+      copyText(text, "Split bill copied. Paste it into WhatsApp.", "Clipboard access was blocked. Select the totals to copy them manually.");
+    });
+    document.querySelectorAll("[data-uses]").forEach((button) => button.addEventListener("click", () => {
+      byId("estimatedUses").value = button.dataset.uses;
+      recalculateAll();
+    }));
+    document.querySelectorAll("[data-subscription]").forEach((button) => button.addEventListener("click", () => {
+      const examples = {
+        gaming: ["Gaming Pass", 149],
+        media: ["Music / Video App", 199],
+        cloud: ["Cloud / App Trial", 299]
+      };
+      const selection = examples[button.dataset.subscription];
+      if (!selection) return;
+      byId("serviceName").value = selection[0];
+      byId("subscriptionFee").value = String(selection[1]);
+      byId("billingCycle").value = "monthly";
+      recalculateAll();
+    }));
+    byId("cartForm").addEventListener("submit", addCartItem);
+    byId("cartItems").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove-cart-item]");
+      if (!button) return;
+      const id = Number(button.dataset.removeCartItem);
+      cartItems = cartItems.filter((item) => item.id !== id);
+      renderCartItems();
+      recalculateAll();
+    });
+    byId("resetButton").addEventListener("click", resetApp);
+    byId("shareButton").addEventListener("click", shareSummary);
+    byId("installButton").addEventListener("click", installOrDownload);
+    byId("clearDataButton").addEventListener("click", clearSavedProgress);
+    byId("printReportButton").addEventListener("click", () => window.print());
+    byId("toastClose").addEventListener("click", hideToast);
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("Smart Buyer was installed successfully.");
+    });
+  }
+
+  function initialize() {
+    createReflectionBoxes();
+    if (isNativeApp()) byId("installButton").hidden = true;
+    savedProgress = readSavedProgress();
+    toolDefinitions.forEach((tool) => {
+      const saved = savedProgress.tools[tool.key];
+      if (saved) byId(`reflection-${tool.key}`).value = saved.reflection;
+    });
+    bindEvents();
+    const manifestLink = document.querySelector('link[rel="manifest"]') || document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = makeManifestUrl();
+    if (!manifestLink.parentNode) document.head.append(manifestLink);
+    renderCartItems();
+    recalculateAll();
+    renderReport();
+    registerServiceWorker();
+    const loadingScreen = byId("loadingScreen");
+    document.body.setAttribute("aria-busy", "false");
+    loadingScreen.setAttribute("aria-hidden", "true");
+    requestAnimationFrame(() => loadingScreen.classList.add("is-loaded"));
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  else initialize();
+  window.addEventListener("load", recalculateAll, { once: true });
+  window.setTimeout(() => {
+    const loadingScreen = byId("loadingScreen");
+    if (!loadingScreen) return;
+    document.body.setAttribute("aria-busy", "false");
+    loadingScreen.setAttribute("aria-hidden", "true");
+    loadingScreen.classList.add("is-loaded");
+  }, 3000);
+})();
+  </script>
+</head>
+<body aria-busy="true">
+  <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="brand-mark loading-mark" aria-hidden="true"><span class="brand-symbol">₹</span></div>
+      <div><p class="eyebrow mb-2">Smart Buyer</p><h1 class="loading-title text-emerald-50">Shop smarter, from the start.</h1><p class="loading-subtitle">Preparing your tools for clearer choices.</p></div>
+      <div class="loading-indicator" aria-hidden="true"><span class="loading-spinner"></span><span class="loading-progress"><span></span></span></div>
+      <p class="loading-caption">PREPARING YOUR WORKSPACE</p>
+    </div>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="top-toast" id="toast" role="status" aria-live="polite" hidden>
+    <div class="toast-inner"><p id="toastMessage" class="text-sm leading-5"></p><button id="toastClose" class="toast-close" type="button" aria-label="Dismiss notification"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <div class="page-shell py-5 sm:py-8">
+    <header class="app-header mb-5">
+      <div class="app-header-main">
+        <div class="app-brand-group">
+          <div class="brand-mark" aria-hidden="true"><span class="brand-symbol">₹</span></div>
+          <div class="app-brand-copy"><p class="eyebrow mb-1">Grade 8 Financial Literacy · PBL</p><h1 class="display-font hero-title">Smart Buyer<span class="hero-title-accent text-emerald-300"><span class="hero-title-separator">: </span>Best Deal Finder</span></h1><p class="app-tagline">Outsmart marketing tricks, decode real prices, and make every rupee count.</p></div>
+        </div>
+        <div class="app-header-side">
+          <div class="savings-pill" id="savingsPill" aria-live="polite"><span class="savings-orb"><svg viewBox="0 0 20 20" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 11.5 8 15l8-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="savings-copy"><span class="savings-heading"><span class="savings-label">Total smart savings discovered</span><span class="savings-badge"><span class="savings-badge-dot" aria-hidden="true"></span>LIVE</span></span><strong id="smartSavingsValue" class="savings-value metric">₹571.13</strong><span id="smartSavingsMeta" class="savings-meta">Potential savings across your comparisons</span></span></div>
+          <div class="app-header-actions">
+          <button id="installButton" type="button" class="action-button action-primary" aria-label="Install or download the app"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 2.5v9m0 0 3.2-3.2M10 11.5 6.8 8.3M3.5 13.2v2.3c0 .6.4 1 1 1h11c.6 0 1-.4 1-1v-2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install app</span></button>
+          <button id="shareButton" type="button" class="action-button action-secondary"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M7 10.5 13.3 7M7 9.5l6.3 3.5M6 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm8-4a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Share summary</span></button>
+          <button id="resetButton" type="button" class="action-button action-secondary"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 6.5h12M8 6.5V4.7c0-.4.3-.7.7-.7h2.6c.4 0 .7.3.7.7v1.8m-6.5 0 .6 9c0 .5.4.8.9.8h5.9c.5 0 .9-.3.9-.8l.6-9M8.2 9v4.8m3.6-4.8v4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset all</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="app-header-meta"><span class="app-meta-dot" aria-hidden="true"></span>      <span>13 practical deal tools</span><span class="app-meta-divider" aria-hidden="true"></span><span>Built for real-life shopping decisions</span></div>
+    </header>
+    <section class="learning-panel glass-panel mb-6 rounded-[22px] p-5 sm:p-7" aria-labelledby="driving-question">
+      <div class="grid gap-5 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
+        <div>
+          <p class="eyebrow mb-2">Driving question</p>
+          <h2 id="driving-question" class="display-font text-xl font-extrabold leading-tight text-emerald-50 sm:text-2xl">How can anyone spot a genuinely good deal and avoid paying more than they should?</h2>
+          <ul class="learning-goals mt-4 grid gap-2 text-sm leading-6 text-zinc-300 sm:grid-cols-3">
+            <li>Compare the full cost, not just the sticker price.</li>
+            <li>Spot offer tricks, extra charges and pressure tactics.</li>
+            <li>Make a spending choice you can explain with evidence.</li>
+          </ul>
+        </div>
+        <details class="how-to-panel rounded-2xl border border-emerald-100/10 bg-black/20 p-4">
+          <summary class="cursor-pointer font-bold text-emerald-100">How to use</summary>
+          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-300">
+            <li>Choose a tool that fits the shopping question you have.</li>
+            <li>Enter the prices, quantities or terms you want to compare.</li>
+            <li>Read the results, then check what details could change them.</li>
+            <li>Write a short reflection and review your Smart Buyer Report.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-100/10 pt-4">
+        <p class="disclaimer-note max-w-3xl text-xs leading-5 text-amber-100/85" role="note">Prices and offers are entered by you. This tool does not check live listings or merchant terms. Results are estimates for learning, not financial advice.</p>
+        <a class="action-button action-secondary" href="#report">My Smart Buyer Report</a>
+      </div>
+    </section>
+    <nav aria-label="Financial tools" class="tool-nav mb-7">
+      <div class="tool-nav-head">
+        <p class="eyebrow tool-nav-title">Your toolkit</p>
+        <div class="tool-nav-controls">
+          <span class="tool-nav-count">13 tools</span>
+          <button type="button" class="tool-nav-arrow" data-tool-scroll="left" aria-label="Scroll tools left"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="m12.5 5-5 5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="tool-nav-arrow" data-tool-scroll="right" aria-label="Scroll tools right"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="m7.5 5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div role="tablist" class="tab-rail" id="toolRail">
+      <button id="tab-unit" class="tool-tab" role="tab" aria-label="Unit price" title="Unit price" aria-selected="true" aria-controls="panel-unit" tabindex="0" data-tab="unit"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h14M3 8h14M3 12h8M3 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m14 13 3 3 2-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tab-label">Unit price</span></button>
+      <button id="tab-offers" class="tool-tab" role="tab" aria-label="Offer decoder" title="Offer decoder" aria-selected="false" aria-controls="panel-offers" tabindex="-1" data-tab="offers"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10V4.5h5.5L17 13l-4 4-8.5-8.5ZM6.5 7h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 10.5 13 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="tab-label">Offer decoder</span></button>
+      <button id="tab-traps" class="tool-tab" role="tab" aria-label="Trick scanner" title="Trick scanner" aria-selected="false" aria-controls="panel-traps" tabindex="-1" data-tab="traps"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 18 17H2L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 7v4m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="tab-label">Trick scanner</span></button>
+      <button id="tab-value" class="tool-tab" role="tab" aria-label="Need or want" title="Need or want" aria-selected="false" aria-controls="panel-value" tabindex="-1" data-tab="value"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 16.5h14M5 13V9m5 4V4m5 9V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m4 6 5-3 5 2 3-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tab-label">Need or want</span></button>
+      <button id="tab-shrink" class="tool-tab" role="tab" aria-label="Shrinkflation" title="Shrinkflation" aria-selected="false" aria-controls="panel-shrink" tabindex="-1" data-tab="shrink"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h12M6 5v10m8-10v10M4 15h12M8 8h4m-4 4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="tab-label">Shrinkflation</span></button>
+      <button id="tab-emi" class="tool-tab" role="tab" aria-label="EMI decoder" title="EMI decoder" aria-selected="false" aria-controls="panel-emi" tabindex="-1" data-tab="emi"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 8h8M6 11h2m2 0h1m2 0h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tab-label">EMI decoder</span></button>
+      <button id="tab-subscriptions" class="tool-tab" role="tab" aria-label="Subscriptions" title="Subscriptions" aria-selected="false" aria-controls="panel-subscriptions" tabindex="-1" data-tab="subscriptions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7.5h12l1 9H3l1-9ZM6 7.5a4 4 0 0 1 8 0M7 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tab-label">Subscriptions</span></button>
+      <button id="tab-cart" class="tool-tab" role="tab" aria-label="Smart cart" title="Smart cart" aria-selected="false" aria-controls="panel-cart" tabindex="-1" data-tab="cart"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 3h2l2 10h9l2-7H5.3M8 16.5h.01M14 16.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="tab-label">Smart cart</span></button>
+      <button id="tab-life" class="tool-tab" role="tab" data-tab="life" aria-controls="panel-life" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Life cost</span></button>
+      <button id="tab-cpu" class="tool-tab" role="tab" data-tab="cpu" aria-controls="panel-cpu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 16V8m5 8V4m5 12v-5m4 5H2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cost / use</span></button>
+      <button id="tab-bundle" class="tool-tab" role="tab" data-tab="bundle" aria-controls="panel-bundle" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14l-1 10H4L3 6ZM6 6V4h8v2M7 10h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Combo check</span></button>
+      <button id="tab-split" class="tool-tab" role="tab" data-tab="split" aria-controls="panel-split" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5 11.5 10.5M10 5h6m-2-2 2 2-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Split cart</span></button>
+      <button id="tab-repair" class="tool-tab" role="tab" data-tab="repair" aria-controls="panel-repair" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 3 4.5 4.5-8.5 8.5H4v-4.5l8.5-8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m10.5 5 4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg><span>Repair / replace</span></button>
+    </div></nav>
+    <main class="pb-7">
+      <section id="panel-unit" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit" tabindex="0" data-panel="unit">
+        <div class="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between"><div><p class="eyebrow mb-2">01 · Compare the real cost</p><h2 class="section-heading">True unit price</h2><p class="muted mt-2 max-w-2xl text-sm leading-6">A better deal is the lower cost for the same amount, after discounts and delivery.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Russo (1977); Sprott et al. (2003), quantity surcharges.</p></div>
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between xl:justify-end"><div><p class="mb-2 text-[.65rem] font-bold uppercase tracking-[.1em] text-zinc-500">Try a quick demo</p><div class="flex flex-wrap gap-2">
+            <button class="preset-chip" type="button" data-preset="rice" aria-pressed="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M3 13h10M4 11V6l4-3 4 3v5M6 7h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Grocery: Rice/Atta Pack</button>
+            <button class="preset-chip" type="button" data-preset="snacks" aria-pressed="false"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M5 2.5h6l1 11H4l1-11ZM6 5h4M6.5 8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Snacks: Chips Shrinkflation</button>
+            <button class="preset-chip" type="button" data-preset="local" aria-pressed="false"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M2 6h12l-1 7H3L2 6ZM3 6l1-3h8l1 3M6 9v2m4-2v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Online vs. Local Store</button>
+          </div></div><div class="flex items-center gap-2 sm:pl-3"><label for="measurementUnit" class="text-[.69rem] font-bold text-zinc-400">Compare by</label><select id="measurementUnit" class="unit-select"><option value="g">Grams (g)</option><option value="ml">Milliliters (ml)</option><option value="pieces">Pieces / Count</option></select></div></div>
+        </div>
+        <div class="grid gap-3 lg:grid-cols-2">
+          <article id="optionCardA" class="unit-card glass-panel"><div class="mb-4 flex min-h-9 items-start justify-between gap-3"><div class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg border border-emerald-300/20 bg-emerald-300/10 text-xs font-extrabold text-emerald-200">A</span><div><p class="text-[.63rem] font-extrabold uppercase tracking-[.12em] text-zinc-500">Option A</p><p class="mt-0.5 text-sm font-bold text-zinc-100">First pick</p></div></div><span id="badgeA" class="winner-badge" hidden><span aria-hidden="true">🏆</span> BEST VALUE</span></div>
+            <div class="grid gap-x-3 gap-y-3 sm:grid-cols-2"><div class="sm:col-span-2"><label for="brandA" class="field-label">Brand / store</label><input id="brandA" class="input-control" type="text" value="Grain House" maxlength="40" placeholder="Name this option"></div><div><label for="priceA" class="field-label">Sticker price <span class="text-emerald-200">₹</span></label><input id="priceA" class="input-control" type="number" min="0" step="0.01" value="365"></div><div><label for="discountA" class="field-label">Discount <span class="text-emerald-200">%</span></label><input id="discountA" class="input-control" type="number" min="0" max="100" step="0.1" value="5"></div><div><label for="feeA" class="field-label">Extra / delivery <span class="text-emerald-200">₹</span></label><input id="feeA" class="input-control" type="number" min="0" step="0.01" value="0"></div><div><label for="quantityA" class="field-label">Net quantity (<span class="unit-abbr">g</span>)</label><input id="quantityA" class="input-control" type="number" min="0" step="0.01" value="5000"></div></div>
+            <div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Net cost</p><p id="netA" class="metric tabular-nums">₹346.75</p></div><div class="result-well"><p class="result-label">Unit price</p><p id="unitA" class="metric tabular-nums text-emerald-200">₹0.0694 / g</p></div></div>
+          </article>
+          <article id="optionCardB" class="unit-card glass-panel"><div class="mb-4 flex min-h-9 items-start justify-between gap-3"><div class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-xs font-extrabold text-zinc-300">B</span><div><p class="text-[.63rem] font-extrabold uppercase tracking-[.12em] text-zinc-500">Option B</p><p class="mt-0.5 text-sm font-bold text-zinc-100">Second pick</p></div></div><span id="badgeB" class="winner-badge" hidden><span aria-hidden="true">🏆</span> BEST VALUE</span></div>
+            <div class="grid gap-x-3 gap-y-3 sm:grid-cols-2"><div class="sm:col-span-2"><label for="brandB" class="field-label">Brand / store</label><input id="brandB" class="input-control" type="text" value="Value Basket" maxlength="40" placeholder="Name this option"></div><div><label for="priceB" class="field-label">Sticker price <span class="text-emerald-200">₹</span></label><input id="priceB" class="input-control" type="number" min="0" step="0.01" value="299"></div><div><label for="discountB" class="field-label">Discount <span class="text-emerald-200">%</span></label><input id="discountB" class="input-control" type="number" min="0" max="100" step="0.1" value="0"></div><div><label for="feeB" class="field-label">Extra / delivery <span class="text-emerald-200">₹</span></label><input id="feeB" class="input-control" type="number" min="0" step="0.01" value="0"></div><div><label for="quantityB" class="field-label">Net quantity (<span class="unit-abbr">g</span>)</label><input id="quantityB" class="input-control" type="number" min="0" step="0.01" value="4000"></div></div>
+            <div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Net cost</p><p id="netB" class="metric tabular-nums">₹299.00</p></div><div class="result-well"><p class="result-label">Unit price</p><p id="unitB" class="metric tabular-nums">₹0.0748 / g</p></div></div>
+          </article>
+        </div>
+        <div class="glass-panel mt-3 rounded-2xl p-4 sm:p-5"><div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div><p class="eyebrow">Head-to-head</p><p id="unitWinner" class="mt-1.5 font-bold text-emerald-200">Grain House wins at ₹0.0694 per g.</p><p id="unitSaving" class="mt-1 text-xs text-zinc-400">7.2% lower per unit · ₹5.40 saved per kg</p></div><div class="w-full max-w-md space-y-3"><div class="bar-row"><span class="text-xs font-extrabold text-emerald-200">A</span><div class="bar-track"><div id="priceBarA" class="bar-fill" style="width:92.8%"></div></div><span class="text-right text-[.65rem] text-zinc-400">lower cost</span></div><div class="bar-row"><span class="text-xs font-extrabold text-zinc-400">B</span><div class="bar-track"><div id="priceBarB" class="bar-fill secondary" style="width:100%"></div></div><span class="text-right text-[.65rem] text-zinc-400">per <span class="unit-abbr">g</span></span></div></div></div></div>
+      </section>
+      <section id="panel-offers" class="tab-panel" role="tabpanel" aria-labelledby="tab-offers" tabindex="0" data-panel="offers" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">02 · Get past the headline</p><h2 class="section-heading">Fake discount & offer decoder</h2><p class="muted mt-2 text-sm leading-6">Turn “free” and “up to” into the price you really pay.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Chen et al. (2012), bonus-pack value; Morwitz et al. (1998), partitioned pricing.</p></div><div class="grid gap-3 xl:grid-cols-2">
+          <article class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="flex items-start justify-between gap-3"><div><p class="eyebrow">Bundle math</p><h3 class="display-font mt-1 text-lg font-bold">Buy X, get Y free</h3></div><span class="rounded-lg border border-emerald-300/15 bg-emerald-300/5 px-2.5 py-1.5 text-[.61rem] font-extrabold tracking-wide text-emerald-200">BOGO DECODER</span></div>
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3"><div><label for="buyX" class="field-label">Buy X</label><input id="buyX" class="input-control" type="number" min="0" step="1" value="2"></div><div><label for="getY" class="field-label">Get Y free</label><input id="getY" class="input-control" type="number" min="0" step="1" value="1"></div><div class="col-span-2 sm:col-span-1"><label for="itemPrice" class="field-label">Sticker price · ₹</label><input id="itemPrice" class="input-control" type="number" min="0" step="0.01" value="60"></div></div>
+            <div class="mt-4 grid gap-2 sm:grid-cols-3"><div class="result-well"><p class="result-label">True discount</p><p id="bogoDiscount" class="metric tabular-nums text-emerald-200">33.3%</p></div><div class="result-well"><p class="result-label">Price per item</p><p id="bogoUnit" class="metric tabular-nums">₹40.00</p></div><div class="result-well"><p class="result-label">Cash spent</p><p id="bogoBill" class="metric tabular-nums">₹120.00</p></div></div>
+            <div class="mt-3 flex gap-3 rounded-xl border border-emerald-300/15 bg-emerald-300/[.045] p-3.5"><span class="grid h-7 w-7 flex-0 place-items-center rounded-lg bg-emerald-300/10 text-emerald-200"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 2.5 12 7l4.8.5-3.6 3.2 1 4.8-4.2-2.5-4.2 2.5 1-4.8-3.6-3.2L8 7l2-4.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span><div><p class="text-xs font-extrabold text-emerald-100">Smart reality check</p><p class="mt-1 text-[.7rem] leading-5 text-zinc-400">A bundle only saves money if you actually need all <strong id="bogoCount" class="text-zinc-200">3</strong> items before they go to waste.</p></div></div>
+          </article>
+          <article class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="flex items-start justify-between gap-3"><div><p class="eyebrow">Fine-print math</p><h3 class="display-font mt-1 text-lg font-bold">Capped cashback</h3></div><span class="rounded-lg border border-amber-300/15 bg-amber-300/5 px-2.5 py-1.5 text-[.61rem] font-extrabold tracking-wide text-amber-200">CAP CHECK</span></div>
+            <div class="mt-4 grid gap-3 sm:grid-cols-3"><div><label for="cartBill" class="field-label">Cart bill · ₹</label><input id="cartBill" class="input-control" type="number" min="0" step="0.01" value="2500"></div><div><label for="cashbackPct" class="field-label">Advertised %</label><input id="cashbackPct" class="input-control" type="number" min="0" max="100" step="0.1" value="20"></div><div><label for="cashbackCap" class="field-label">Cashback cap · ₹</label><input id="cashbackCap" class="input-control" type="number" min="0" step="0.01" value="200"></div></div>
+            <div class="mt-4 rounded-xl border border-white/[.07] bg-black/20 p-3.5"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs text-zinc-400">Advertised rate <strong id="advertisedPct" class="ml-1 text-zinc-200">20.0%</strong></span><span class="text-xs text-zinc-600">vs.</span><span class="text-xs text-zinc-400">Real rate <strong id="cashbackDiscount" class="ml-1 text-amber-200">8.0%</strong></span></div><div class="mt-3 h-1.5 overflow-hidden rounded-full bg-white/5"><div class="h-full w-[40%] rounded-full bg-gradient-to-r from-amber-400 to-emerald-300" id="cashbackVisual"></div></div></div>
+            <div class="mt-3 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Rupees saved</p><p id="actualCashback" class="metric tabular-nums text-emerald-200">₹200.00</p></div><div class="result-well"><p class="result-label">You actually pay</p><p id="netPayable" class="metric tabular-nums">₹2,300.00</p></div></div><p id="cashbackComparison" class="mt-2 text-right text-[.65rem] font-semibold text-zinc-500">8.0% actual rate</p>
+          </article>
+        </div>
+      </section>
+      <section id="panel-traps" class="tab-panel" role="tabpanel" aria-labelledby="tab-traps" tabindex="0" data-panel="traps" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">03 · Notice the nudge</p><h2 class="section-heading">Marketing trick scanner</h2><p class="muted mt-2 text-sm leading-6">Tap each tactic you spot. A score is a reason to pause and investigate, not proof of wrongdoing.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Huber et al. (1982); Mathur et al. (2019); India CCPA Dark Patterns Guidelines (2023).</p></div><div class="grid gap-3 lg:grid-cols-[1.25fr_.75fr]"><div class="grid gap-2 sm:grid-cols-2">
+          <label class="trap-card"><input class="trap-check" type="checkbox" data-trap><span><strong class="block text-xs font-extrabold">False urgency & scarcity</strong><span class="mt-1 block text-[.68rem] leading-5 text-zinc-400">Countdown timers or “Only 2 left!” banners.</span></span></label>
+          <label class="trap-card"><input class="trap-check" type="checkbox" data-trap><span><strong class="block text-xs font-extrabold">Anchor & charm pricing</strong><span class="mt-1 block text-[.68rem] leading-5 text-zinc-400">Inflated crossed-out MRP beside a .99 price.</span></span></label>
+          <label class="trap-card"><input class="trap-check" type="checkbox" data-trap><span><strong class="block text-xs font-extrabold">Decoy size pricing</strong><span class="mt-1 block text-[.68rem] leading-5 text-zinc-400">Medium size priced almost as high as large.</span></span></label>
+          <label class="trap-card"><input class="trap-check" type="checkbox" data-trap><span><strong class="block text-xs font-extrabold">Drip pricing at checkout</strong><span class="mt-1 block text-[.68rem] leading-5 text-zinc-400">Handling, packaging, or delivery fees appear at the final step.</span></span></label>
+          <label class="trap-card"><input class="trap-check" type="checkbox" data-trap><span><strong class="block text-xs font-extrabold">Basket sneaking</strong><span class="mt-1 block text-[.68rem] leading-5 text-zinc-400">Extras are already ticked or added without a clear choice.</span></span></label>
+          <label class="trap-card sm:col-span-2"><input class="trap-check" type="checkbox" data-trap><span><strong class="block text-xs font-extrabold">Confirmshaming</strong><span class="mt-1 block text-[.68rem] leading-5 text-zinc-400">Guilt-based button wording makes saying no feel embarrassing.</span></span></label>
+        </div><aside class="glass-panel flex flex-col justify-between rounded-[18px] p-5 sm:p-6"><div>        <div class="flex items-center justify-between gap-3"><p class="eyebrow">Your risk read</p><span id="trapCount" class="metric mt-0 text-3xl font-extrabold">0</span></div><p class="mt-1 text-xs text-zinc-500">of 6 tactics selected</p>
+          <div id="riskProgress" class="risk-track mt-5" role="progressbar" aria-label="Marketing tactic score" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span class="risk-segment" data-risk-segment></span><span class="risk-segment" data-risk-segment></span><span class="risk-segment" data-risk-segment></span><span class="risk-segment" data-risk-segment></span><span class="risk-segment" data-risk-segment></span><span class="risk-segment" data-risk-segment></span></div><div class="mt-5"><span id="riskBadge" class="risk-badge">SAFE & TRANSPARENT</span></div><p id="riskMessage" class="mt-3 text-sm leading-6 text-zinc-300">No tactics selected. Keep comparing the actual price and product details.</p></div><div class="mt-6 border-t border-emerald-100/10 pt-4 text-[.66rem] leading-5 text-zinc-500">Look for evidence. A genuine offer should stand up to a calm comparison.</div></aside></div>
+      </section>
+      <section id="panel-value" class="tab-panel" role="tabpanel" aria-labelledby="tab-value" tabindex="0" data-panel="value" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">04 · Make the choice yours</p><h2 class="section-heading">Need vs. want value check</h2><p class="muted mt-2 text-sm leading-6">See what a purchase costs each time you use it, and what that money could become.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Thaler (1985), mental accounting; Frederick et al. (2009), opportunity cost.</p></div><div class="grid gap-3 lg:grid-cols-[.82fr_1.18fr]"><section class="glass-panel rounded-[18px] p-4 sm:p-5" aria-label="Purchase details">
+          <div class="mb-4 flex items-center justify-between gap-3"><p class="field-label mb-0">What kind of purchase?</p><span class="text-[.62rem] font-bold uppercase tracking-[.08em] text-zinc-600">Step 1</span></div><div class="segmented w-full" role="group" aria-label="Purchase category"><button class="segment-button flex-1" type="button" data-category="want" aria-pressed="true">Want · nice to have</button><button class="segment-button flex-1" type="button" data-category="need" aria-pressed="false">Need · essential</button></div>
+          <label for="purchaseCategory" class="screen-reader-only">Purchase category</label><select id="purchaseCategory" class="screen-reader-only" tabindex="-1" aria-hidden="true"><option value="want" selected>Want (Nice to Have)</option><option value="need">Need (Essential)</option></select>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2"><div><label for="totalCost" class="field-label">Total item cost · ₹</label><input id="totalCost" class="input-control" type="number" min="0" step="0.01" value="2400"></div><div><label for="estimatedUses" class="field-label">Realistic uses</label><input id="estimatedUses" class="input-control" type="number" min="0" step="1" value="20"></div></div><div class="mt-3 flex flex-wrap items-center gap-2"><span class="mr-1 text-[.64rem] font-bold text-zinc-500">Quick set</span><button class="quick-use" type="button" data-uses="1">1×</button><button class="quick-use" type="button" data-uses="10">10×</button><button class="quick-use" type="button" data-uses="50">50×</button><button class="quick-use" type="button" data-uses="100">100×</button></div><p class="mt-4 text-[.65rem] leading-5 text-zinc-500">Growth is an illustration using 8% annual compound returns, not a promise of future results.</p>
+        </section><section class="glass-panel rounded-[18px] p-4 sm:p-5" aria-label="Value results"><div class="flex items-center justify-between gap-3"><p class="eyebrow">Your money snapshot</p><span class="rounded-lg border border-emerald-300/10 bg-emerald-300/[.045] px-2.5 py-1 text-[.62rem] font-bold text-emerald-100/70">5 YEAR VIEW</span></div>
+          <div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Cost per use</p><p id="costPerUse" class="metric tabular-nums text-emerald-200">₹120.00</p></div><div class="result-well"><p class="result-label">Value at 8% growth</p><p id="opportunityCost" class="metric tabular-nums">₹3,526.39</p></div></div>
+          <div class="mt-4 space-y-3"><div><div class="mb-1.5 flex justify-between gap-3 text-[.65rem]"><span class="font-semibold text-zinc-400">Spend today</span><strong id="spendToday" class="tabular-nums text-zinc-200">₹2,400.00</strong></div><div class="growth-track"><div id="spendBar" class="growth-fill" style="width:68%"></div></div></div><div><div class="mb-1.5 flex justify-between gap-3 text-[.65rem]"><span class="font-semibold text-zinc-400">Invested for 5 years</span><strong id="investedValue" class="tabular-nums text-emerald-200">₹3,526.39</strong></div><div class="growth-track"><div id="investedBar" class="growth-fill future" style="width:100%"></div></div></div></div>
+          <div id="cooldownAlert" class="cooldown-card mt-4" role="status" hidden><p class="text-xs font-extrabold text-amber-200">A 24-hour pause could help</p><p class="mt-1 text-[.7rem] leading-5 text-amber-100/75">This want costs over ₹100 each use. Give yourself a day, then decide if it still fits your priorities.</p></div><div id="valueNote" class="mt-4 rounded-xl border border-emerald-300/15 bg-emerald-300/[.045] p-3 text-[.7rem] leading-5 text-zinc-300">Does your estimate of how often you will use it feel realistic?</div>
+        </section></div>
+      </section>
+      <section id="panel-shrink" class="tab-panel" role="tabpanel" aria-labelledby="tab-shrink" tabindex="0" data-panel="shrink" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">05 · Check what changed</p><h2 class="section-heading">Shrinkflation detector</h2><p class="muted mt-2 text-sm leading-6">Compare the old and new price per gram, millilitre, or piece—not just the package sticker.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Gourville & Koehler (2004), consumer response to package downsizing.</p></div>
+        <div class="grid gap-3 lg:grid-cols-[1.05fr_.95fr]">
+          <article class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="grid gap-3 sm:grid-cols-2"><div><label for="shrinkUnit" class="field-label">Measure in</label><select id="shrinkUnit" class="input-control"><option value="g">Grams (g)</option><option value="ml">Milliliters (ml)</option><option value="pieces">Pieces / Count</option></select></div><div class="hidden sm:block"></div><div><label for="oldQuantity" class="field-label">Old pack quantity</label><input id="oldQuantity" class="input-control" type="number" min="0" step="0.01" value="500"></div><div><label for="oldPrice" class="field-label">Old price · ₹</label><input id="oldPrice" class="input-control" type="number" min="0" step="0.01" value="100"></div><div><label for="newQuantity" class="field-label">New pack quantity</label><input id="newQuantity" class="input-control" type="number" min="0" step="0.01" value="450"></div><div><label for="newPrice" class="field-label">New price · ₹</label><input id="newPrice" class="input-control" type="number" min="0" step="0.01" value="100"></div></div></article>
+          <aside class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="flex flex-wrap items-start justify-between gap-3"><div><p class="eyebrow">Pack-to-pack comparison</p><p id="shrinkAlert" class="mt-2 text-sm font-extrabold text-amber-200" role="status">Stealth inflation alert</p></div><span class="risk-badge medium">SAME STICKER · LESS PRODUCT</span></div><div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Old unit price</p><p id="oldUnitPrice" class="metric tabular-nums">₹0.2000 / g</p></div><div class="result-well"><p class="result-label">New unit price</p><p id="newUnitPrice" class="metric tabular-nums text-amber-200">₹0.2222 / g</p></div><div class="result-well"><p class="result-label">Quantity lost</p><p id="weightLost" class="metric tabular-nums">10.0%</p></div><div class="result-well"><p class="result-label">Hidden unit-price hike</p><p id="hiddenHike" class="metric tabular-nums text-rose-300">11.1%</p></div></div><p class="mt-3 text-[.68rem] leading-5 text-zinc-500">A negative hike means the new unit price is lower. Check package labels to confirm the quantities are comparable.</p></aside>
+        </div>
+      </section>
+      <section id="panel-emi" class="tab-panel" role="tabpanel" aria-labelledby="tab-emi" tabindex="0" data-panel="emi" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">06 · Look beyond “zero cost”</p><h2 class="section-heading">No-cost EMI & BNPL decoder</h2><p class="muted mt-2 text-sm leading-6">Add up fees, hidden charges, and the cash discount you give up to estimate the real cost.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Prelec & Loewenstein (1998), payment coupling and delayed payment.</p></div>
+        <div class="grid gap-3 lg:grid-cols-[1.05fr_.95fr]">
+          <article class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="grid gap-3 sm:grid-cols-2"><div><label for="emiPrice" class="field-label">Product price · ₹</label><input id="emiPrice" class="input-control" type="number" min="0" step="0.01" value="30000"></div><div><label for="emiMonths" class="field-label">Tenure</label><select id="emiMonths" class="input-control"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select></div><div><label for="processingFee" class="field-label">Upfront processing fee · ₹</label><input id="processingFee" class="input-control" type="number" min="0" step="0.01" value="499"></div><div><label for="hiddenCharges" class="field-label">Interest / GST charged · ₹</label><input id="hiddenCharges" class="input-control" type="number" min="0" step="0.01" value="300"></div><div class="sm:col-span-2"><label for="foregoneDiscount" class="field-label">Cash discount you give up · ₹</label><input id="foregoneDiscount" class="input-control" type="number" min="0" step="0.01" value="1500"></div></div></article>
+          <aside class="glass-panel rounded-[18px] p-4 sm:p-5"><p class="eyebrow">What it really costs</p><div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">True total cost</p><p id="emiTrueTotal" class="metric tabular-nums text-emerald-200">₹32,299.00</p></div><div class="result-well"><p class="result-label">Extra cost vs cash</p><p id="emiExtra" class="metric tabular-nums text-amber-200">₹2,299.00</p></div></div><div class="mt-3 rounded-xl border border-emerald-300/10 bg-black/20 p-4"><p class="result-label">Estimated effective annual cost rate</p><p id="emiAnnualRate" class="metric tabular-nums text-2xl">15.9%</p><p class="mt-2 text-[.66rem] leading-5 text-zinc-500">A simple annualized estimate based on extra charges and tenure—not a lender APR quote. Compare the written repayment schedule before agreeing.</p></div></aside>
+        </div>
+      </section>
+      <section id="panel-subscriptions" class="tab-panel" role="tabpanel" aria-labelledby="tab-subscriptions" tabindex="0" data-panel="subscriptions" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">07 · Spot the quiet drain</p><h2 class="section-heading">Subscription & auto-renewal drain</h2><p class="muted mt-2 text-sm leading-6">A small recurring payment can grow into a large long-term cost.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: DellaVigna & Malmendier (2006), “Paying Not to Go to the Gym”.</p></div>
+        <article class="glass-panel rounded-[18px] p-4 sm:p-5"><p class="field-label">Quick add an example</p><div class="flex flex-wrap gap-2"><button type="button" class="preset-chip" data-subscription="gaming">Gaming Pass · ₹149/mo</button><button type="button" class="preset-chip" data-subscription="media">Music / Video App · ₹199/mo</button><button type="button" class="preset-chip" data-subscription="cloud">Cloud / App Trial · ₹299/mo</button></div>
+          <div class="mt-5 grid gap-3 sm:grid-cols-3"><div><label for="serviceName" class="field-label">Service name</label><input id="serviceName" class="input-control" type="text" maxlength="50" value="Music / Video App"></div><div><label for="billingCycle" class="field-label">Billing cycle</label><select id="billingCycle" class="input-control"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div><div><label for="subscriptionFee" class="field-label">Fee · ₹</label><input id="subscriptionFee" class="input-control" type="number" min="0" step="0.01" value="199"></div></div>
+          <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-300/10 bg-black/20 p-3"><span class="text-xs font-bold text-zinc-400">Your subscription</span><strong id="subscriptionLabel" class="text-right text-sm text-emerald-200">Music / Video App · ₹199 / month</strong></div>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3"><div class="result-well"><p class="result-label">1-year drain</p><p id="drainOneYear" class="metric tabular-nums">₹2,388.00</p></div><div class="result-well"><p class="result-label">5-year drain</p><p id="drainFiveYears" class="metric tabular-nums">₹11,940.00</p></div><div class="result-well"><p class="result-label">10-year invested wealth · 8%</p><p id="subscriptionWealth" class="metric tabular-nums text-emerald-200">₹36,472.00</p></div></div>
+          <p class="mt-3 text-[.66rem] leading-5 text-zinc-500">Investment comparison assumes the equivalent amount is invested at the end of each billing period and earns a steady 8% annual return. Illustrative only, not a guarantee.</p>
+        </article>
+      </section>
+      <section id="panel-cart" class="tab-panel" role="tabpanel" aria-labelledby="tab-cart" tabindex="0" data-panel="cart" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">08 · Keep your plan in view</p><h2 class="section-heading">Smart cart & impulse budget guard</h2><p class="muted mt-2 text-sm leading-6">Build a list before shopping and make the wants fit the budget—not the other way around.</p><p class="mt-1 text-[.65rem] text-zinc-600">Research lens: Heath & Soll (1996), mental budgeting and pre-commitment.</p></div>
+        <div class="grid gap-3 lg:grid-cols-[1.05fr_.95fr]">
+          <article class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="mb-4 max-w-xs"><label for="targetBudget" class="field-label">Target budget · ₹</label><input id="targetBudget" class="input-control" type="number" min="0" step="0.01" value="2500"></div><form id="cartForm" class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_120px_120px_auto] sm:items-end"><div><label for="cartItemName" class="field-label">Item name</label><input id="cartItemName" class="input-control" type="text" maxlength="60" placeholder="e.g. School notebook" required></div><div><label for="cartItemPrice" class="field-label">Price · ₹</label><input id="cartItemPrice" class="input-control" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div><label for="cartItemType" class="field-label">Type</label><select id="cartItemType" class="input-control"><option value="need">Need</option><option value="want">Want</option></select></div><button class="action-button action-primary" type="submit">Add item</button></form>
+            <div id="cartItems" class="mt-4 space-y-2" aria-live="polite"></div><p id="cartEmpty" class="mt-4 text-center text-xs text-zinc-500" hidden>Your list is empty. Add a need or want to get started.</p>
+          </article>
+          <aside class="glass-panel rounded-[18px] p-4 sm:p-5"><div class="flex items-center justify-between gap-3"><p class="eyebrow">Budget check</p><span id="cartStatus" class="risk-badge">ON TRACK</span></div><div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Total cart spend</p><p id="cartTotal" class="metric tabular-nums">₹1,050.00</p></div><div class="result-well"><p class="result-label">Budget remaining</p><p id="budgetRemaining" class="metric tabular-nums text-emerald-200">₹1,450.00</p></div></div><div class="mt-4"><div class="mb-1.5 flex justify-between text-[.66rem]"><span class="text-zinc-400">Budget used</span><strong id="budgetPercent" class="tabular-nums text-zinc-200">42.0%</strong></div><div class="bar-track h-3"><div id="budgetBar" class="bar-fill" style="width:42%"></div></div></div><div class="mt-4 grid grid-cols-2 gap-2"><div class="result-well"><p class="result-label">Needs · % of cart</p><p id="needsShare" class="metric tabular-nums text-emerald-200">81.0%</p></div><div class="result-well"><p class="result-label">Wants · % of cart</p><p id="wantsShare" class="metric tabular-nums">19.0%</p></div></div><div id="cartWarning" class="cooldown-card mt-4" role="status" hidden><p id="cartWarningText" class="text-xs font-extrabold text-rose-200">Check your cart</p></div></aside>
+        </div>
+      </section>
+      <section id="panel-life" class="tab-panel" role="tabpanel" aria-labelledby="tab-life" data-panel="life" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">1 · Hours of life</p><h2 class="section-heading">Work-time cost converter</h2></div>
+        <div class="suite-grid two"><article class="glass-panel rounded-[18px] p-5 suite-grid"><div><label class="field-label" for="lifeName">Product name</label><input id="lifeName" class="input-control" value="Trendy Sneakers"></div><div class="suite-grid two"><div><label class="field-label" for="lifePrice">Product price · ₹</label><input id="lifePrice" class="input-control" type="number" min="0" value="3600"></div><div><label class="field-label" for="lifeIncome">Monthly income · ₹</label><input id="lifeIncome" class="input-control" type="number" min="0" value="30000"></div></div><div><label class="field-label" for="lifeHours">Hours worked per month</label><input id="lifeHours" class="input-control" type="number" min="1" value="160"></div><div class="flex flex-wrap gap-2"><button class="preset-chip" type="button" data-life-hours="40">Student 40h</button><button class="preset-chip" type="button" data-life-hours="80">Part-time 80h</button><button class="preset-chip" type="button" data-life-hours="160">Full-time 160h</button></div></article>
+        <aside class="glass-panel rounded-[18px] p-5"><p class="eyebrow">The real effort</p><div class="suite-grid two mt-4"><div class="suite-well"><p class="result-label">Hourly value</p><p id="lifeHourly" class="suite-value text-emerald-200">₹187.50</p></div><div class="suite-well"><p class="result-label">Life hours</p><p id="lifeNeeded" class="suite-value">19h 12m</p></div></div><div class="mt-5"><div class="flex justify-between text-xs mb-2"><span id="lifeProduct">Trendy Sneakers</span><strong id="lifeDays" class="tabular-nums">2.4 workdays</strong></div><div class="time-track"><div id="lifeBar" class="time-fill" style="width:76%"></div></div></div><p id="lifePrompt" class="suite-verdict mt-5">Is this item worth 19h 12m of your life?</p></aside></div>
+      </section>
+      <section id="panel-cpu" class="tab-panel" role="tabpanel" data-panel="cpu" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">2 · Cost per use</p><h2 class="section-heading">Value estimator</h2></div>
+        <div class="suite-grid two"><article class="glass-panel rounded-[18px] p-5"><div class="suite-grid two"><button id="cpuWant" class="preset-chip justify-center" type="button" aria-pressed="true">Want</button><button id="cpuNeed" class="preset-chip justify-center" type="button" aria-pressed="false">Need</button></div><div class="suite-grid two mt-4"><div><label class="field-label" for="cpuCost">Item cost · ₹</label><input id="cpuCost" class="input-control" type="number" min="0" value="2400"></div><div><label class="field-label" for="cpuUses">Estimated uses</label><input id="cpuUses" class="input-control" type="number" min="1" value="12"></div></div><div class="flex flex-wrap gap-2 mt-4"><button class="preset-chip" type="button" data-cpu-uses="1">1x Event</button><button class="preset-chip" type="button" data-cpu-uses="10">10x Seasonal</button><button class="preset-chip" type="button" data-cpu-uses="50">50x Monthly</button><button class="preset-chip" type="button" data-cpu-uses="365">365x Daily</button></div></article>
+        <aside class="glass-panel rounded-[18px] p-5"><div class="suite-grid three"><div class="suite-well"><p class="result-label">Cost / use</p><p id="cpuPerUse" class="suite-value text-emerald-200">₹200.00</p></div><div class="suite-well"><p class="result-label">5-year value</p><p id="cpuFuture" class="suite-value">₹3,526.39</p></div><div class="suite-well"><p class="result-label">Verdict</p><p id="cpuVerdict" class="suite-value text-amber-300">Cool-down</p></div></div></aside></div>
+      </section>
+      <section id="panel-bundle" class="tab-panel" role="tabpanel" data-panel="bundle" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">3 · Combo myth buster</p><h2 class="section-heading">Bundle vs. single</h2></div>
+        <div class="suite-grid two"><article class="glass-panel rounded-[18px] p-5"><div class="suite-grid two"><div><label class="field-label" for="bundleSingle">Single price · ₹</label><input id="bundleSingle" class="input-control" type="number" value="250"></div><div><label class="field-label" for="bundleDiscount">Single discount %</label><input id="bundleDiscount" class="input-control" type="number" value="10"></div></div><div class="suite-grid two mt-4"><button id="bundleOfferType" class="preset-chip justify-center" type="button" aria-pressed="true">Buy X, Get Y Free</button><button id="bundleComboType" class="preset-chip justify-center" type="button" aria-pressed="false">Festive Combo</button></div><div class="suite-grid three mt-4"><div><label class="field-label" for="bundlePaid">Paid X</label><input id="bundlePaid" class="input-control" type="number" value="2"></div><div><label class="field-label" for="bundleFree">Free Y</label><input id="bundleFree" class="input-control" type="number" value="1"></div><div><label class="field-label" for="bundleNeed">Need N</label><input id="bundleNeed" class="input-control" type="number" value="1"></div></div><div class="mt-4"><label class="field-label" for="bundleCombo">Combo total for N items · ₹</label><input id="bundleCombo" class="input-control" type="number" value="650"></div></article>
+        <aside class="glass-panel rounded-[18px] p-5"><div class="suite-grid two"><div class="suite-well"><p class="result-label">Single unit</p><p id="bundleSingleUnit" class="suite-value">₹225.00</p></div><div class="suite-well"><p class="result-label">Bundle unit</p><p id="bundleUnit" class="suite-value text-emerald-200">₹166.67</p></div><div class="suite-well"><p class="result-label">Buy only needed</p><p id="bundleNeedCash" class="suite-value">₹225.00</p></div><div class="suite-well"><p class="result-label">Bundle outflow</p><p id="bundleCash" class="suite-value">₹500.00</p></div></div><p id="bundleVerdict" class="suite-verdict mt-5">True Saver</p></aside></div>
+      </section>
+      <section id="panel-split" class="tab-panel" role="tabpanel" data-panel="split" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">5 · Split-cart optimizer</p><h2 class="section-heading">Fair bank-offer split</h2></div>
+        <div class="suite-grid two"><article class="glass-panel rounded-[18px] p-5"><div class="suite-grid two"><div><label class="field-label" for="splitYou">Your cart · ₹</label><input id="splitYou" class="input-control" type="number" value="3200"></div><div><label class="field-label" for="splitFriend">Friend cart · ₹</label><input id="splitFriend" class="input-control" type="number" value="2100"></div></div><div class="suite-grid two mt-4"><div><label class="field-label" for="splitThreshold">Minimum spend · ₹</label><input id="splitThreshold" class="input-control" type="number" value="5000"></div><div><label class="field-label" for="splitDiscount">Card discount · ₹</label><input id="splitDiscount" class="input-control" type="number" value="750"></div></div><div class="suite-grid two mt-4"><button id="splitProp" class="preset-chip justify-center" type="button" aria-pressed="true">Proportional</button><button id="splitEqual" class="preset-chip justify-center" type="button" aria-pressed="false">50 / 50</button></div></article>
+        <aside class="glass-panel rounded-[18px] p-5"><p id="splitStatus" class="suite-verdict">Offer Unlocked!</p><div class="time-track mt-3"><div id="splitBar" class="time-fill" style="width:100%"></div></div><div class="suite-grid two mt-4"><div class="suite-well"><p class="result-label">Your share</p><p id="splitYourShare" class="suite-value">₹452.83</p></div><div class="suite-well"><p class="result-label">Friend share</p><p id="splitFriendShare" class="suite-value">₹297.17</p></div><div class="suite-well"><p class="result-label">You pay</p><p id="splitYouPay" class="suite-value">₹2,747.17</p></div><div class="suite-well"><p class="result-label">Friend pays</p><p id="splitFriendPay" class="suite-value">₹1,802.83</p></div></div><button id="splitCopy" class="action-button action-primary mt-4" type="button">Copy Split Bill for WhatsApp</button></aside></div>
+      </section>
+      <section id="panel-repair" class="tab-panel" role="tabpanel" data-panel="repair" hidden>
+        <div class="mb-5"><p class="eyebrow mb-2">6 · 50% rule</p><h2 class="section-heading">Repair vs. replace advisor</h2></div>
+        <div class="suite-grid two"><article class="glass-panel rounded-[18px] p-5 suite-grid"><div><label class="field-label" for="repairName">Gadget / appliance</label><input id="repairName" class="input-control" value="Smartphone / Study Laptop"></div><div class="suite-grid two"><div><label class="field-label" for="repairCost">Repair cost · ₹</label><input id="repairCost" class="input-control" type="number" value="4500"></div><div><label class="field-label" for="repairNew">Replacement · ₹</label><input id="repairNew" class="input-control" type="number" value="18000"></div></div><div class="suite-grid two"><div><label class="field-label" for="repairAge">Current age (years)</label><input id="repairAge" class="input-control" type="number" value="2"></div><div><label class="field-label" for="repairLife">Expected lifespan (years)</label><input id="repairLife" class="input-control" type="number" value="4"></div></div></article>
+        <aside class="glass-panel rounded-[18px] p-5"><div class="suite-grid two"><div class="suite-well"><p class="result-label">Repair / replace</p><p id="repairRatio" class="suite-value">25.0%</p></div><div class="suite-well"><p class="result-label">Remaining life</p><p id="repairRemaining" class="suite-value text-emerald-200">50.0%</p></div></div><p id="repairVerdict" class="suite-verdict mt-5">REPAIR IT — saves money and reduces e-waste.</p></aside></div>
+      </section>
+      <template id="reflectionTemplate">
+        <section class="reflection-box glass-panel mt-5 rounded-[18px] p-4 sm:p-5" aria-labelledby="reflection-heading">
+          <p class="eyebrow">Reflect</p>
+          <p class="reflection-question mt-2 text-sm leading-6 text-zinc-200" data-reflection-question></p>
+          <label class="field-label mt-4" data-reflection-label>Your answer</label>
+          <textarea class="input-control reflection-input mt-2 min-h-24 w-full resize-y" data-reflection rows="3" maxlength="1200"></textarea>
+          <p class="mt-2 text-[.68rem] leading-5 text-zinc-500">Saved on this device when browser storage is available.</p>
+        </section>
+      </template>
+    </main>
+    <section id="report" class="report-panel glass-panel mb-6 rounded-[22px] p-5 sm:p-7" aria-labelledby="report-title">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="eyebrow mb-2">Your learning record</p>
+          <h2 id="report-title" class="display-font text-2xl font-extrabold text-emerald-50">My Smart Buyer Report</h2>
+          <p class="muted mt-2 max-w-2xl text-sm leading-6">This report collects snapshots and reflections for tools you have used. When browser storage is available, it stays on this device unless you print or save it.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="printReportButton" class="action-button action-primary" type="button">Print / Save as PDF</button>
+          <button id="clearDataButton" class="action-button action-secondary" type="button">Clear my data</button>
+        </div>
+      </div>
+      <p id="reportEmpty" class="mt-5 rounded-xl border border-emerald-100/10 bg-black/20 p-4 text-sm leading-6 text-zinc-400">Use a tool or write a reflection to start your report. Browser storage, when available, keeps saved progress only on this device.</p>
+      <div id="reportEntries" class="mt-5 space-y-4" aria-live="polite"></div>
+    </section>
+    <section class="reference-panel mb-6 grid gap-4 lg:grid-cols-2" aria-label="Learning references">
+      <details class="glass-panel rounded-[20px] p-5">
+        <summary class="cursor-pointer font-bold text-emerald-100">References and credits</summary>
+        <div class="mt-4 space-y-5 text-sm leading-6 text-zinc-300">
+          <div>
+            <h2 class="eyebrow">Research cited in the tools</h2>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+              <li>Russo (1977); Sprott et al. (2003) — TODO: verify bibliographic details.</li>
+              <li>Chen et al. (2012); Morwitz et al. (1998) — TODO: verify bibliographic details.</li>
+              <li>Huber et al. (1982); Mathur et al. (2019) — TODO: verify bibliographic details.</li>
+              <li>India CCPA Dark Patterns Guidelines (2023) — TODO: verify source and title.</li>
+              <li>Thaler (1985); Frederick et al. (2009) — TODO: verify bibliographic details.</li>
+              <li>Gourville &amp; Koehler (2004) — TODO: verify bibliographic details.</li>
+              <li>Prelec &amp; Loewenstein (1998) — TODO: verify bibliographic details.</li>
+              <li>DellaVigna &amp; Malmendier (2006), “Paying Not to Go to the Gym” — TODO: verify bibliographic details.</li>
+              <li>Heath &amp; Soll (1996) — TODO: verify bibliographic details.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="eyebrow">Learning formulas</h2>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+              <li>Net cost = sticker price × (1 − discount % ÷ 100) + extra fees; unit price = net cost ÷ quantity.</li>
+              <li>Cashback = the smaller of cart bill × advertised rate and the cashback cap.</li>
+              <li>EMI total = price + fees + charges + cash discount given up; annualized estimate = ((total ÷ price)<sup>12 ÷ months</sup> − 1) × 100.</li>
+              <li>Pack-size change = (new unit price − old unit price) ÷ old unit price × 100.</li>
+              <li>Cost per use = purchase cost ÷ uses; a one-time growth illustration uses amount × (1 + rate)<sup>years</sup>.</li>
+              <li>The subscription illustration adds repeated monthly or yearly contributions at its assumed rate. All results are estimates.</li>
+            </ul>
+          </div>
+          <p>More financial learning: <a class="reference-link" href="https://www.rbi.org.in/financialeducation/" target="_blank" rel="noopener noreferrer">RBI Financial Education</a> · <a class="reference-link" href="https://ncfe.org.in/" target="_blank" rel="noopener noreferrer">National Centre for Financial Education (NCFE)</a></p>
+        </div>
+      </details>
+      <details class="glass-panel rounded-[20px] p-5">
+        <summary class="cursor-pointer font-bold text-emerald-100">Glossary</summary>
+        <dl class="glossary-list mt-4 space-y-3 text-sm leading-6">
+          <div><dt>APR</dt><dd>Annual Percentage Rate: a yearly way to express the cost of borrowing, including interest and some fees.</dd></div>
+          <div><dt>BNPL</dt><dd>Buy Now, Pay Later: get an item now and pay later, sometimes in instalments.</dd></div>
+          <div><dt>Cashback</dt><dd>Money returned after a purchase, often with conditions or a maximum limit.</dd></div>
+          <div><dt>EMI</dt><dd>Equated Monthly Instalment: a regular monthly payment toward a loan or purchase plan.</dd></div>
+          <div><dt>Impulse buying</dt><dd>Buying quickly without planning, often because of excitement or pressure.</dd></div>
+          <div><dt>Shrinkflation</dt><dd>When a product becomes smaller while its price stays the same or rises.</dd></div>
+          <div><dt>Unit price</dt><dd>The cost for one standard amount, such as one gram, litre or item.</dd></div>
+        </dl>
+      </details>
+    </section>
+    <footer class="footer-line mt-5 flex flex-col items-center justify-between gap-2 py-5 text-center text-[.64rem] sm:flex-row sm:text-left"><span>Grade 8 Financial Literacy PBL • Smart Consumer &amp; Value-Based Purchasing Toolkit</span><span class="text-zinc-600">Think clearly. Spend intentionally.</span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Smart Buyer for Android
+
+This repository packages the Smart Buyer financial-literacy web app as an Android app with Capacitor. The app's calculators and saved reflections run on-device; the existing web app repository remains separate.
+
+## Requirements
+
+- Node.js 24 or newer and npm.
+- Android Studio with an Android SDK installed.
+- A JDK supported by the installed Android Gradle Plugin (JDK 21 is recommended).
+
+## Set up the Android project
+
+```sh
+npm ci
+npm run android:sync
+npm run android:open
+```
+
+The native `android/` project is included in this repository. `android:sync` builds the web assets and copies them into that project. In Android Studio, select an emulator or connected device and run the app. `npm run android:add` is only needed when generating the Android project from scratch.
+
+After changing the HTML, JavaScript, or styles, use:
+
+```sh
+npm run android:sync
+```
+
+This compiles Tailwind CSS locally, copies the app into `www/`, and syncs those assets into the Android project. No Tailwind or web-font CDN is needed at runtime.
+
+## Build a debug APK
+
+```sh
+npm run build
+npx cap sync android
+```
+
+On Windows PowerShell:
+
+```powershell
+cd android
+.\gradlew.bat assembleDebug
+```
+
+On macOS or Linux:
+
+```sh
+cd android
+./gradlew assembleDebug
+```
+
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+GitHub Actions also builds a debug APK on pushes to `main` and on manual workflow runs. The APK is available from the workflow run's artifacts.
+
+## App data
+
+Saved reflections and report progress use local browser storage on the device. They are not sent to a server and may be removed when the app is uninstalled or its data is cleared. The app provides a **Clear my data** action.
+
+Calculator results are estimates for financial education, not financial advice. Prices and seller terms are entered by the user; the app does not fetch live listings or merchant terms.
+
+## App identity
+
+The Android application ID is `com.sh0190ux.smartbuyer`. Choose the final application ID before publishing; changing it after a Play Store release creates a different app.

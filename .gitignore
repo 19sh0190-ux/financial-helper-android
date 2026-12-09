@@ -1,0 +1,9 @@
+node_modules/
+www/
+.DS_Store
+.idea/
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/

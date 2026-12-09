@@ -1,0 +1,8 @@
+{
+  "appId": "com.sh0190ux.smartbuyer",
+  "appName": "Smart Buyer",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
