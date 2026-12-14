@@ -10,6 +10,23 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 android {
     namespace = "com.sh0190ux.smartbuyer"
     compileSdk = rootProject.ext.compileSdkVersion
+    def signingPropertiesFile = rootProject.file("signing.properties")
+    def signingProperties = new Properties()
+    if (signingPropertiesFile.exists()) {
+        signingProperties.load(new FileInputStream(signingPropertiesFile))
+    }
+
+    signingConfigs {
+        release {
+            if (signingPropertiesFile.exists()) {
+                storeFile file(signingProperties["storeFile"])
+                storePassword signingProperties["storePassword"]
+                keyAlias signingProperties["keyAlias"]
+                keyPassword signingProperties["keyPassword"]
+            }
+        }
+    }
+
     defaultConfig {
         applicationId "com.sh0190ux.smartbuyer"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -26,6 +43,9 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingPropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

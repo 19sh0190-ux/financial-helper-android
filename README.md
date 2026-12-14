@@ -49,6 +49,26 @@ cd android
 
 The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
+## Create a release APK
+
+Release builds use a private signing key configured in the ignored
+`android/signing.properties` file. Do not commit or share that file or the
+keystore. Keep a secure backup of the keystore and its passwords; future
+updates must use the same key.
+
+After configuring signing, run:
+
+```powershell
+npm run android:sync
+cd android
+.\gradlew.bat assembleRelease bundleRelease
+```
+
+The APK for direct installation is written to
+`android/app/build/outputs/apk/release/app-release.apk`. The Play Store App
+Bundle is written to `android/app/build/outputs/bundle/release/app-release.aab`.
+For direct sharing, attach the APK (not the App Bundle) to a GitHub Release.
+
 GitHub Actions also builds a debug APK on pushes to `main` and on manual workflow runs. The APK is available from the workflow run's artifacts.
 
 ## Web preview
