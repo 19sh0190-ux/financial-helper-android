@@ -10,3 +10,4 @@ android/app/build/
 *.jks
 *.keystore
 signing.properties
+inst_user_settings.tmp
