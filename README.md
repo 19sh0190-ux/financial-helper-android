@@ -2,6 +2,12 @@
 
 This repository packages the Smart Buyer financial-literacy web app as an Android app with Capacitor. The app's calculators and saved reflections run on-device; the existing web app repository remains separate.
 
+## Platform availability
+
+- **Android:** An APK is available for direct installation.
+- **iOS:** There is no native iOS version or IPA.
+- **iPhone and iPad:** Open the web app at <https://19sh0190-ux.github.io/financial-helper/> and use Safari's **Share** menu, then **Add to Home Screen**.
+
 ## Requirements
 
 - Node.js 24 or newer and npm.

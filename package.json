@@ -2,7 +2,7 @@
   "name": "financial-helper-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Android app for Smart Buyer: Best Deal Finder",
+  "description": "Android app for Smart Buyer: Best Deal Finder. iOS users can use the web app at https://19sh0190-ux.github.io/financial-helper/",
   "scripts": {
     "build:css": "tailwindcss -i ./src/tailwind.css -o ./www/assets/tailwind.css --minify",
     "build:web": "node scripts/copy-web-assets.cjs",
