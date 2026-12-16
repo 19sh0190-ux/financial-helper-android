@@ -1,12 +1,12 @@
-# Smart Buyer for Android
+# Pocketly for Android
 
-This repository packages the Smart Buyer financial-literacy web app as an Android app with Capacitor. The app's calculators and saved reflections run on-device; the existing web app repository remains separate.
+This repository packages [Pocketly](https://19sh0190-ux.github.io/pocketly/), a shopping and budgeting app with 13 tools for comparing prices, evaluating offers, and managing spending, as an Android app with Capacitor. Calculations and saved reflections run on-device. The [web app source](https://github.com/19sh0190-ux/pocketly) is maintained separately.
 
 ## Platform availability
 
-- **Android:** An APK is available for direct installation.
+- **Android:** GitHub Actions builds a debug APK; download it from the workflow run's artifacts. For a signed release APK, follow the release-build instructions below.
 - **iOS:** There is no native iOS version or IPA.
-- **iPhone and iPad:** Open the web app at <https://19sh0190-ux.github.io/financial-helper/> and use Safari's **Share** menu, then **Add to Home Screen**.
+- **iPhone and iPad:** Open [Pocketly](https://19sh0190-ux.github.io/pocketly/) in Safari, then use **Share → Add to Home Screen**.
 
 ## Requirements
 
@@ -79,9 +79,9 @@ GitHub Actions also builds a debug APK on pushes to `main` and on manual workflo
 
 ## Web preview
 
-Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/financial-helper-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the built web app from `www/` on pushes to `main` and on manual workflow runs:
+Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/pocketly-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the built web app from `www/` on pushes to `main` and on manual workflow runs:
 
-https://19sh0190-ux.github.io/financial-helper-android/
+https://19sh0190-ux.github.io/pocketly-android/
 
 The first deployment may take a few minutes to finish. GitHub requires this one-time setting to be enabled by a repository administrator.
 
