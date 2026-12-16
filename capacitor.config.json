@@ -1,6 +1,6 @@
 {
   "appId": "com.sh0190ux.smartbuyer",
-  "appName": "Smart Buyer",
+  "appName": "Pocketly",
   "webDir": "www",
   "server": {
     "androidScheme": "https"

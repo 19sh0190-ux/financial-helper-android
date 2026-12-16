@@ -1,10 +1,10 @@
 # Pocketly for Android
 
-This repository packages [Pocketly](https://19sh0190-ux.github.io/pocketly/), a shopping and budgeting app with 13 tools for comparing prices, evaluating offers, and managing spending, as an Android app with Capacitor. Calculations and saved reflections run on-device. The [web app source](https://github.com/19sh0190-ux/pocketly) is maintained separately.
+This repository packages [Pocketly](https://19sh0190-ux.github.io/pocketly/), a shopping and budgeting app with 13 tools for comparing prices, evaluating offers, and managing spending, as an Android app with Capacitor. The app is bundled locally; calculations and saved reflections run on-device. The [web app source](https://github.com/19sh0190-ux/pocketly) is maintained separately.
 
 ## Platform availability
 
-- **Android:** GitHub Actions builds a debug APK; download it from the workflow run's artifacts. For a signed release APK, follow the release-build instructions below.
+- **Android:** The Pocketly app is bundled locally in the APK. GitHub Actions builds a debug APK; download it from the workflow run's artifacts. For a signed release APK, follow the release-build instructions below.
 - **iOS:** There is no native iOS version or IPA.
 - **iPhone and iPad:** Open [Pocketly](https://19sh0190-ux.github.io/pocketly/) in Safari, then use **Share → Add to Home Screen**.
 
@@ -30,7 +30,7 @@ After changing the HTML, JavaScript, or styles, use:
 npm run android:sync
 ```
 
-This compiles Tailwind CSS locally, copies the app into `www/`, and syncs those assets into the Android project. No Tailwind or web-font CDN is needed at runtime.
+This compiles Tailwind CSS locally, copies Pocketly into `www/`, and syncs those assets into the Android project. Google Fonts load from their CDN when internet access is available; system fonts are used otherwise.
 
 ## Build a debug APK
 
@@ -79,7 +79,11 @@ GitHub Actions also builds a debug APK on pushes to `main` and on manual workflo
 
 ## Web preview
 
+<<<<<<< HEAD
 Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/pocketly-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the built web app from `www/` on pushes to `main` and on manual workflow runs:
+=======
+Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/pocketly-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the bundled Pocketly app from `www/` on pushes to `main` and on manual workflow runs:
+>>>>>>> 4b34ef0 (Bundle Pocketly web app in Android project)
 
 https://19sh0190-ux.github.io/pocketly-android/
 
@@ -93,4 +97,4 @@ Calculator results are estimates for financial education, not financial advice. 
 
 ## App identity
 
-The Android application ID is `com.sh0190ux.smartbuyer`. Choose the final application ID before publishing; changing it after a Play Store release creates a different app.
+The Android application ID remains `com.sh0190ux.smartbuyer` so existing installations can be updated. Changing it creates a separate app.

@@ -3,6 +3,28 @@
 
   // Shared helpers keep display formatting and input guards consistent across all tools.
   const byId = (id) => document.getElementById(id);
+  const themeStorageKey = "smartBuyerTheme";
+  function readThemePreference() {
+    try { return window.localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark"; }
+    catch { return "dark"; }
+  }
+  function updateThemeControl(theme) {
+    const toggle = byId("themeToggle");
+    if (!toggle) return;
+    const isDark = theme === "dark";
+    toggle.setAttribute("aria-checked", String(isDark));
+    toggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+    byId("themeToggleLabel").textContent = isDark ? "Dark mode" : "Light mode";
+  }
+  function setTheme(theme, persist = true) {
+    const selectedTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = selectedTheme;
+    updateThemeControl(selectedTheme);
+    if (!persist) return;
+    try { window.localStorage.setItem(themeStorageKey, selectedTheme); }
+    catch { return; }
+  }
+  setTheme(readThemePreference(), false);
   const readNumber = (id) => {
     const value = Number(byId(id).value);
     return Number.isFinite(value) ? Math.max(0, value) : 0;
@@ -420,7 +442,7 @@
       byId("repairVerdict").className = "suite-verdict mt-5" + (repair ? "" : " amber");
 
     } catch (error) {
-      console.error("New Smart Buyer tool error:", error);
+      console.error("New Pocketly tool error:", error);
       showToast("A new tool could not be calculated. Check the entered values.");
     }
   }
@@ -599,7 +621,7 @@
       calculateSuiteTools();
       updateSavingsPill();
     } catch (error) {
-      console.error("Smart Buyer calculation error:", error);
+      console.error("Pocketly calculation error:", error);
       showToast("A calculation could not be updated. Check the entered values and try again.");
     }
   }
@@ -671,7 +693,7 @@
 
   function shareSummary() {
     const report = [
-      "Smart Buyer: Best Deal Finder",
+      "Pocketly: Shopping & Budgeting",
       `Unit Price: ${byId("unitWinner").textContent}`,
       `Offer Decoder: ${byId("actualCashback").textContent} cashback at ${byId("cashbackDiscount").textContent} actual rate`,
       `Marketing Trap Score: ${byId("trapCount").textContent} tactics`,
@@ -708,7 +730,7 @@
     const appUrl = new URL(window.location.href);
     appUrl.search = "";
     appUrl.hash = "";
-    const manifest = { name: "Smart Buyer: Best Deal Finder", short_name: "Smart Buyer", description: "A Grade 8 financial literacy toolkit for smarter shopping decisions.", start_url: appUrl.href, scope: new URL(".", appUrl).href, display: "standalone", background_color: "#050806", theme_color: "#050806", icons: [{ src: icon, sizes: "any", type: "image/svg+xml", purpose: "any" }] };
+    const manifest = { name: "Pocketly", short_name: "Pocketly", description: "Everyday shopping and budgeting tools for smarter buying decisions.", start_url: appUrl.href, scope: new URL(".", appUrl).href, display: "standalone", background_color: "#050806", theme_color: "#050806", icons: [{ src: icon, sizes: "any", type: "image/svg+xml", purpose: "any" }] };
     return `data:application/manifest+json,${encodeURIComponent(JSON.stringify(manifest))}`;
   }
 
@@ -741,11 +763,15 @@
     }
     deferredInstallPrompt.prompt();
     deferredInstallPrompt.userChoice.then((choice) => {
-      showToast(choice.outcome === "accepted" ? "Smart Buyer was added to your apps." : "Install dismissed. You can try again from this button.");
+      showToast(choice.outcome === "accepted" ? "Pocketly was added to your apps." : "Install dismissed. You can try again from this button.");
     }).catch(() => downloadStandaloneFile()).finally(() => { deferredInstallPrompt = null; });
   }
 
   function bindEvents() {
+    updateThemeControl(document.documentElement.dataset.theme || "dark");
+    byId("themeToggle").addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
     document.addEventListener("input", recalculateAll);
     document.addEventListener("change", recalculateAll);
     document.addEventListener("input", recordProgressInteraction);
@@ -860,7 +886,7 @@
     });
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
-      showToast("Smart Buyer was installed successfully.");
+      showToast("Pocketly was installed successfully.");
     });
   }
 
