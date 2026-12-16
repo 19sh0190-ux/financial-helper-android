@@ -79,11 +79,7 @@ GitHub Actions also builds a debug APK on pushes to `main` and on manual workflo
 
 ## Web preview
 
-<<<<<<< HEAD
-Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/pocketly-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the built web app from `www/` on pushes to `main` and on manual workflow runs:
-=======
 Enable GitHub Pages once in [repository settings](https://github.com/19sh0190-ux/pocketly-android/settings/pages) by choosing **GitHub Actions** as the build and deployment source. The workflow then deploys the bundled Pocketly app from `www/` on pushes to `main` and on manual workflow runs:
->>>>>>> 4b34ef0 (Bundle Pocketly web app in Android project)
 
 https://19sh0190-ux.github.io/pocketly-android/
 
