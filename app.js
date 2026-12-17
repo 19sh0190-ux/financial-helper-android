@@ -19,6 +19,9 @@
   function setTheme(theme, persist = true) {
     const selectedTheme = theme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = selectedTheme;
+    document.documentElement.classList.toggle("light-theme", selectedTheme === "light");
+    document.body?.classList.toggle("light-theme", selectedTheme === "light");
+    document.documentElement.style.colorScheme = selectedTheme;
     updateThemeControl(selectedTheme);
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.setAttribute("content", selectedTheme === "light" ? "#f3f7f4" : "#050806");
