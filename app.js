@@ -20,6 +20,8 @@
     const selectedTheme = theme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = selectedTheme;
     updateThemeControl(selectedTheme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", selectedTheme === "light" ? "#f3f7f4" : "#050806");
     if (!persist) return;
     try { window.localStorage.setItem(themeStorageKey, selectedTheme); }
     catch { return; }

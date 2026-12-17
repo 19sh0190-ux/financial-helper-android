@@ -794,6 +794,21 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
   :root[data-theme="light"] .theme-toggle-thumb { background: #68786d; }
   :root[data-theme="light"] .theme-toggle[aria-checked="true"] .theme-toggle-thumb { background: #08734f; }
   :root[data-theme="light"] .toast-inner { color: #253129; background: rgba(255, 255, 255, .98); }
+  :root[data-theme="light"] h1,
+  :root[data-theme="light"] h2,
+  :root[data-theme="light"] h3,
+  :root[data-theme="light"] h4,
+  :root[data-theme="light"] h5,
+  :root[data-theme="light"] h6,
+  :root[data-theme="light"] p,
+  :root[data-theme="light"] li,
+  :root[data-theme="light"] label,
+  :root[data-theme="light"] legend,
+  :root[data-theme="light"] dt,
+  :root[data-theme="light"] dd,
+  :root[data-theme="light"] th,
+  :root[data-theme="light"] td,
+  :root[data-theme="light"] small { color: #253129; }
   </style>
   <script>
 (() => {
@@ -818,6 +833,8 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
     const selectedTheme = theme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = selectedTheme;
     updateThemeControl(selectedTheme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", selectedTheme === "light" ? "#f3f7f4" : "#050806");
     if (!persist) return;
     try { window.localStorage.setItem(themeStorageKey, selectedTheme); }
     catch { return; }
