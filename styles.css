@@ -796,3 +796,108 @@ textarea.input-control { min-height: 6rem; padding: 12px 14px; line-height: 1.55
 :root[data-theme="light"] th,
 :root[data-theme="light"] td,
 :root[data-theme="light"] small { color: #253129; }
+html.light-theme,
+html.light-theme body {
+  color-scheme: light;
+  color: #253129 !important;
+  background: #f3f7f4 !important;
+}
+html.light-theme .app-header,
+html.light-theme .glass-panel,
+html.light-theme .soft-panel,
+html.light-theme .tool-nav,
+html.light-theme .unit-card,
+html.light-theme .result-well,
+html.light-theme .report-entry,
+html.light-theme .reflection-box,
+html.light-theme .chat-log,
+html.light-theme .chat-bubble,
+html.light-theme .ai-output,
+html.light-theme .how-to-panel,
+html.light-theme .cooldown-card,
+html.light-theme .trap-card,
+html.light-theme .suite-well,
+html.light-theme .suite-verdict,
+html.light-theme .cart-item {
+  color: #253129 !important;
+  border-color: rgba(54, 80, 61, .22) !important;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(35, 56, 41, .07) !important;
+}
+html.light-theme .app-header {
+  background: linear-gradient(145deg, #fff, #f1f5f1) !important;
+}
+html.light-theme .savings-pill {
+  color: #253129 !important;
+  border-color: rgba(54, 80, 61, .22) !important;
+  background: #fff !important;
+}
+html.light-theme h1,
+html.light-theme h2,
+html.light-theme h3,
+html.light-theme h4,
+html.light-theme h5,
+html.light-theme h6,
+html.light-theme p,
+html.light-theme li,
+html.light-theme label,
+html.light-theme legend,
+html.light-theme dt,
+html.light-theme dd,
+html.light-theme th,
+html.light-theme td,
+html.light-theme small,
+html.light-theme .eyebrow,
+html.light-theme .muted,
+html.light-theme .app-tagline,
+html.light-theme .app-header-meta,
+html.light-theme .field-label,
+html.light-theme .result-label,
+html.light-theme .savings-label,
+html.light-theme .savings-meta,
+html.light-theme .footer-line,
+html.light-theme [class*="text-emerald"],
+html.light-theme [class*="text-green"],
+html.light-theme [class*="text-mint"],
+html.light-theme [class*="text-zinc"] {
+  color: #35443a !important;
+  text-shadow: none !important;
+}
+html.light-theme .metric,
+html.light-theme .savings-value,
+html.light-theme .reference-link,
+html.light-theme .glossary-list dt,
+html.light-theme .report-results dd {
+  color: #80600b !important;
+  text-shadow: none !important;
+}
+html.light-theme input,
+html.light-theme select,
+html.light-theme textarea,
+html.light-theme .input-control,
+html.light-theme .unit-select,
+html.light-theme .reflection-input {
+  color: #253129 !important;
+  border-color: rgba(54, 80, 61, .26) !important;
+  background: #fff !important;
+}
+html.light-theme .action-secondary,
+html.light-theme .preset-chip,
+html.light-theme .quick-use,
+html.light-theme .segment-button:not([aria-pressed="true"]),
+html.light-theme .theme-toggle,
+html.light-theme .tool-tab:not([aria-selected="true"]) {
+  color: #35443a !important;
+  border-color: rgba(54, 80, 61, .25) !important;
+  background: #fff !important;
+}
+html.light-theme .tool-tab[aria-selected="true"],
+html.light-theme .action-primary,
+html.light-theme .winner-badge,
+html.light-theme .savings-badge {
+  color: #171204 !important;
+}
+html.light-theme .bar-track,
+html.light-theme .growth-track,
+html.light-theme .time-track,
+html.light-theme .segmented { background: #e0e8e2 !important; }

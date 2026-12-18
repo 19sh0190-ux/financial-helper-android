@@ -604,6 +604,17 @@
   }
 
   function registerServiceWorker() {
+    const nativeShell = window.location.hostname === "localhost" &&
+      Boolean(window.Capacitor && window.Capacitor.isNativePlatform());
+    if (nativeShell && "serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        registrations.forEach((registration) => registration.unregister());
+      }).catch(() => {});
+      if ("caches" in window) {
+        caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))).catch(() => {});
+      }
+      return;
+    }
     const localDevelopment = window.location.protocol === "http:" &&
       ["localhost", "127.0.0.1"].includes(window.location.hostname);
     if (!("serviceWorker" in navigator) || (window.location.protocol !== "https:" && !localDevelopment)) return;
